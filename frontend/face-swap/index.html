@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudioLingua — Audio Face Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>.feature-nav{position:sticky;top:0;z-index:100;background:rgba(7,7,15,0.75);backdrop-filter:blur(28px) saturate(1.4);border-bottom:1px solid rgba(139,92,246,0.10)}.feature-nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.2),rgba(6,182,212,0.2),transparent);pointer-events:none}.feature-nav-inner{max-width:1060px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}.feature-nav-links{display:flex;align-items:center;gap:20px}.feature-nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:600;transition:color var(--transition)}.feature-nav-links a:hover{color:var(--text)}.feature-page-title{font-size:1.2rem;font-weight:700;color:var(--text)}@media(max-width:768px){.feature-nav-inner{padding:10px 16px}.feature-nav-links{gap:12px}.feature-nav-links a{font-size:.78rem}}</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="particles" aria-hidden="true"><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<nav class="feature-nav">
+  <div class="feature-nav-inner">
+    <a href="/" class="logo" style="text-decoration:none;">
+      <div class="logo-icon-wrapper"><div class="logo-glow"></div><svg class="logo-icon" width="36" height="36" viewBox="0 0 42 42" fill="none"><rect x="2" y="2" width="38" height="38" rx="13" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/><path d="M14 27C16 29 20 30 25 27" stroke="white" stroke-width="2.2"/><path d="M13 17C15 21 19 23 25 23" stroke="white" stroke-width="2.2"/><path d="M17 14C19 18 23 20 27 20" stroke="white" stroke-width="2.2"/><path d="M25 12V32" stroke="white" stroke-width="2.2"/><path d="M16 12H34" stroke="white" stroke-width="2.2"/></svg></div>
+      <div class="logo-text"><h1>AudioLingua</h1><span class="tagline">AI-Powered Audio Studio</span></div>
+    </a>
+    <div class="feature-nav-links"><a href="/">Home</a><a href="/studio">Studio</a><span class="feature-page-title">🔄 Audio Face Swap</span></div>
+  </div>
+</nav>
+
+<main class="main">
+  <section class="card mode-panel active" id="faceSwapMode">
+    <div class="panel-header">
+      <div class="panel-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/></svg></div>
+      <div><h2 class="section-title">Audio Face Swap</h2><p class="panel-subtitle">Swap the voice in one audio with the voice characteristics of another</p></div>
+    </div>
+    <div class="clone-upload-section">
+      <h3 class="clone-section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg> Reference Audio (Target Voice)</h3>
+      <div class="clone-upload-zone" id="faceSwapRefZone">
+        <input type="file" id="faceSwapRefInput" accept="audio/*" hidden>
+        <div class="upload-icon">🎤</div>
+        <p class="upload-text"><strong>Upload reference voice</strong><br><span class="upload-hint">5-15 seconds of the voice you want to use — MP3, WAV, M4A</span></p>
+      </div>
+      <div class="file-info" id="faceSwapRefInfo">📄 reference.wav (1.2 MB)</div>
+    </div>
+    <div class="clone-upload-section">
+      <h3 class="clone-section-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Content Audio (To Convert)</h3>
+      <div class="clone-upload-zone" id="faceSwapContentZone">
+        <input type="file" id="faceSwapContentInput" accept="audio/*" hidden>
+        <div class="upload-icon">🎧</div>
+        <p class="upload-text"><strong>Upload content audio</strong><br><span class="upload-hint">The audio whose voice will be swapped — MP3, WAV, M4A</span></p>
+      </div>
+      <div class="file-info" id="faceSwapContentInfo">🎧 content.mp3 (4.8 MB)</div>
+    </div>
+    <button class="btn btn-primary" id="faceSwapBtn" disabled><span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/></svg></span> Process Voice Swap</button>
+    <div class="error-msg" id="faceSwapErrorMsg"></div>
+  </section>
+
+  <section class="card progress-card" id="progressSection" hidden>
+    <h2 class="section-title progress-title" id="progressTitle">Processing Voice Swap…</h2>
+    <div class="visualizer" id="visualizer"><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div></div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="progress-text" id="progressText">Starting…</p>
+  </section>
+
+  <section class="card result-card" id="resultSection" hidden>
+    <div class="result-header"><span class="result-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><h2 class="section-title" id="resultTitle">Voice Swap Complete 🔄</h2></div>
+    <div class="audio-wrapper"><audio id="audioPlayer" controls hidden></audio><video id="videoPlayer" controls hidden></video></div>
+    <button class="btn btn-download" id="downloadBtn"><span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span id="downloadLabel">Download Result Audio</span></button>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-content"><div class="footer-brand"><svg width="20" height="20" viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" rx="12" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/><path d="M14 26C16 28 20 29 24 26" stroke="white" stroke-width="1.6"/><path d="M13 16C15 20 19 22 24 22" stroke="white" stroke-width="1.6"/><path d="M17 14C19 18 22 20 26 20" stroke="white" stroke-width="1.6"/><path d="M24 12V30" stroke="white" stroke-width="1.6"/><path d="M16 12H32" stroke="white" stroke-width="1.6"/></svg><a href="/" style="color:var(--text-muted);text-decoration:none;">AudioLingua Engine</a></div><p class="footer-tech"><span class="tech-badge">FFmpeg</span><span class="tech-badge">Whisper</span><span class="tech-badge">Edge-TTS</span><span class="tech-badge">XTTS-v2</span><span class="tech-badge">GLM 5.2</span><span class="tech-badge">FastAPI</span><span class="tech-badge">Python</span></p><p class="footer-copy">© 2026 AudioLingua — <a href="/" style="color:var(--text-dim);text-decoration:none;">Home</a></p></div></footer>
+
+<script>
+'use strict';
+let currentTaskId = null; let isVideoFile = false;
+const VIDEO_EXTS = /\.(mp4|mkv|avi|mov|webm|m4v|mpg|mpeg|3gp)$/i;
+const API_BASE = '';
+let selectedFaceSwapRefFile = null;
+let selectedFaceSwapContentFile = null;
+
+const faceSwapRefZone = document.getElementById('faceSwapRefZone');
+const faceSwapRefInput = document.getElementById('faceSwapRefInput');
+const faceSwapRefInfo = document.getElementById('faceSwapRefInfo');
+const faceSwapContentZone = document.getElementById('faceSwapContentZone');
+const faceSwapContentInput = document.getElementById('faceSwapContentInput');
+const faceSwapContentInfo = document.getElementById('faceSwapContentInfo');
+const faceSwapBtn = document.getElementById('faceSwapBtn');
+const faceSwapErrorMsg = document.getElementById('faceSwapErrorMsg');
+const progressSection = document.getElementById('progressSection');
+const progressTitle = document.getElementById('progressTitle');
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+const resultSection = document.getElementById('resultSection');
+const resultTitle = document.getElementById('resultTitle');
+const audioPlayer = document.getElementById('audioPlayer');
+const videoPlayer = document.getElementById('videoPlayer');
+const downloadBtn = document.getElementById('downloadBtn');
+const downloadLabel = document.getElementById('downloadLabel');
+const toastContainer = document.getElementById('toastContainer');
+
+function showToast(msg,type,dur){if(!toastContainer)return;type=type||'error';dur=dur||6000;const icons={error:'❌',success:'✅',info:'ℹ️',warning:'⚠️'};const t=document.createElement('div');t.className='toast toast-'+type;t.innerHTML='<span class="toast-icon">'+(icons[type]||'ℹ️')+'</span><span class="toast-content">'+msg+'</span><button class="toast-close">✕</button>';t.querySelector('.toast-close').addEventListener('click',function(){t.style.animation='toastOut 0.3s ease-in forwards';setTimeout(function(){t.remove();},300);});toastContainer.appendChild(t);setTimeout(function(){if(t.parentNode){t.style.animation='toastOut 0.3s ease-in forwards';setTimeout(function(){t.remove();},300);}},dur);}
+document.addEventListener('click',function(e){const btn=e.target.closest('.btn');if(!btn)return;const r=document.createElement('span');r.className='ripple';const rect=btn.getBoundingClientRect();const s=Math.max(rect.width,rect.height);r.style.width=r.style.height=s+'px';r.style.left=(e.clientX-rect.left-s/2)+'px';r.style.top=(e.clientY-rect.top-s/2)+'px';btn.appendChild(r);r.addEventListener('animationend',function(){r.remove();});});
+
+faceSwapRefZone.addEventListener('click',function(){faceSwapRefInput.click();});
+faceSwapRefZone.addEventListener('dragover',function(e){e.preventDefault();faceSwapRefZone.classList.add('drag-over');});
+faceSwapRefZone.addEventListener('dragleave',function(){faceSwapRefZone.classList.remove('drag-over');});
+faceSwapRefZone.addEventListener('drop',function(e){e.preventDefault();faceSwapRefZone.classList.remove('drag-over');if(e.dataTransfer.files.length)handleFaceSwapRefFile(e.dataTransfer.files[0]);});
+faceSwapRefInput.addEventListener('change',function(){if(faceSwapRefInput.files.length)handleFaceSwapRefFile(faceSwapRefInput.files[0]);});
+
+function handleFaceSwapRefFile(file){
+  const validTypes=['audio/mpeg','audio/wav','audio/mp4','audio/x-m4a','audio/ogg','audio/flac'];
+  if(!validTypes.includes(file.type)&&!file.name.match(/\.(mp3|wav|m4a|ogg|flac)$/i)){showToast('Unsupported format for reference.','error');return;}
+  if(file.size>50*1024*1024){showToast('Reference file too large (max 50 MB).','error');return;}
+  selectedFaceSwapRefFile=file;
+  faceSwapRefInfo.textContent='🎤 '+file.name+' ('+(file.size/1024/1024).toFixed(1)+' MB)';
+  faceSwapRefInfo.style.display='block';faceSwapRefZone.querySelector('.upload-icon').textContent='✅';validateFaceSwapForm();
+}
+
+faceSwapContentZone.addEventListener('click',function(){faceSwapContentInput.click();});
+faceSwapContentZone.addEventListener('dragover',function(e){e.preventDefault();faceSwapContentZone.classList.add('drag-over');});
+faceSwapContentZone.addEventListener('dragleave',function(){faceSwapContentZone.classList.remove('drag-over');});
+faceSwapContentZone.addEventListener('drop',function(e){e.preventDefault();faceSwapContentZone.classList.remove('drag-over');if(e.dataTransfer.files.length)handleFaceSwapContentFile(e.dataTransfer.files[0]);});
+faceSwapContentInput.addEventListener('change',function(){if(faceSwapContentInput.files.length)handleFaceSwapContentFile(faceSwapContentInput.files[0]);});
+
+function handleFaceSwapContentFile(file){
+  const validTypes=['audio/mpeg','audio/wav','audio/mp4','audio/x-m4a','audio/ogg','audio/flac'];
+  if(!validTypes.includes(file.type)&&!file.name.match(/\.(mp3|wav|m4a|ogg|flac)$/i)){showToast('Unsupported format for content.','error');return;}
+  if(file.size>50*1024*1024){showToast('Content file too large (max 50 MB).','error');return;}
+  selectedFaceSwapContentFile=file;
+  faceSwapContentInfo.textContent='🎧 '+file.name+' ('+(file.size/1024/1024).toFixed(1)+' MB)';
+  faceSwapContentInfo.style.display='block';faceSwapContentZone.querySelector('.upload-icon').textContent='✅';validateFaceSwapForm();
+}
+
+function validateFaceSwapForm(){faceSwapBtn.disabled=!(selectedFaceSwapRefFile&&selectedFaceSwapContentFile);}
+
+faceSwapBtn.addEventListener('click',startFaceSwap);
+async function startFaceSwap(){
+  if(!selectedFaceSwapRefFile||!selectedFaceSwapContentFile)return;
+  resetUI();
+  const formData=new FormData();formData.append('reference_file',selectedFaceSwapRefFile);formData.append('content_file',selectedFaceSwapContentFile);
+  try{
+    const resp=await fetch(API_BASE+'/api/face-swap',{method:'POST',body:formData});
+    if(!resp.ok){const e=await resp.json().catch(()=>({}));throw new Error(e.detail||'Face swap failed ('+resp.status+')');}
+    const data=await resp.json();currentTaskId=data.task_id;isVideoFile=false;pollStatus(currentTaskId);
+  }catch(err){showToast(err.message,'error');faceSwapBtn.disabled=false;}
+}
+
+async function pollStatus(taskId){try{const r=await fetch(API_BASE+'/api/status/'+encodeURIComponent(taskId));if(!r.ok)throw new Error('Status check failed ('+r.status+')');const d=await r.json();if(typeof d.progress==='number')progressBar.style.width=Math.min(d.progress*100,100)+'%';progressText.textContent=d.stage||d.status||'Processing…';if(d.status==='completed'){showResult(taskId);return;}if(d.status==='failed'){showToast(d.error||d.detail||'Task failed.','error');faceSwapBtn.disabled=false;return;}setTimeout(function(){pollStatus(taskId);},1500);}catch(err){showToast(err.message,'error');faceSwapBtn.disabled=false;}}
+function resetUI(){faceSwapErrorMsg.style.display='none';resultSection.style.display='none';progressSection.style.display='block';progressBar.style.width='0%';progressText.textContent='Starting…';progressTitle.textContent='Processing Voice Swap…';faceSwapBtn.disabled=true;}
+function showResult(taskId){progressSection.style.display='none';resultSection.style.display='block';resultSection.scrollIntoView({behavior:'smooth',block:'center'});const url=API_BASE+'/api/download/'+encodeURIComponent(taskId);audioPlayer.hidden=true;videoPlayer.hidden=true;audioPlayer.src=url;audioPlayer.load();audioPlayer.play().catch(function(){});audioPlayer.hidden=false;resultTitle.textContent='Voice Swap Complete 🔄';downloadLabel.textContent='Download Result Audio';downloadBtn.onclick=function(){const a=document.createElement('a');a.href=url;a.download='audiolingua_'+taskId+'.mp3';document.body.appendChild(a);a.click();document.body.removeChild(a);};faceSwapBtn.disabled=false;showToast('Processing complete!','success');}
+</script>
+</body>
+</html>

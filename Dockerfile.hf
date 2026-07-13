@@ -1,0 +1,93 @@
+FROM python:3.11-slim-bookworm
+
+WORKDIR /app
+
+# System dependencies for audio processing + OpenVoice/PyAV build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    espeak-ng \
+    libsndfile1-dev \
+    git \
+    pkg-config \
+    libavformat-dev \
+    libavcodec-dev \
+    libavdevice-dev \
+    libavutil-dev \
+    libavfilter-dev \
+    libswscale-dev \
+    libswresample-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python packages
+COPY requirements-hf.txt .
+RUN pip install --no-cache-dir -r requirements-hf.txt
+
+# Pre-download OpenVoice V2 checkpoints from HuggingFace
+RUN mkdir -p models/openvoice_v2/converter models/openvoice_v2/base_speakers/ses && \
+    python3 -c "
+import os, requests
+BASE = 'https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main'
+files = [
+    'converter/checkpoint.pth',
+    'converter/config.json',
+    'base_speakers/ses/en-default.pth',
+    'base_speakers/ses/en-us.pth',
+    'base_speakers/ses/en-au.pth',
+    'base_speakers/ses/en-br.pth',
+    'base_speakers/ses/en-india.pth',
+    'base_speakers/ses/en-newest.pth',
+    'base_speakers/ses/es.pth',
+    'base_speakers/ses/fr.pth',
+    'base_speakers/ses/jp.pth',
+    'base_speakers/ses/kr.pth',
+    'base_speakers/ses/zh.pth',
+]
+for f in files:
+    url = f'{BASE}/{f}'
+    dest = f'models/openvoice_v2/{f}'
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    print(f'Downloading {f}...')
+    r = requests.get(url, stream=True)
+    if r.status_code == 200:
+        with open(dest, 'wb') as fh:
+            for chunk in r.iter_content(chunk_size=8192):
+                fh.write(chunk)
+        sz = os.path.getsize(dest)
+        print(f'  OK ({sz//1024//1024} MB)' if sz > 1024*1024 else f'  OK ({sz//1024} KB)')
+    else:
+        print(f'  FAIL {r.status_code}')
+" || echo "OpenVoice pre-download skipped"
+
+# Pre-download MeloTTS English model (cached via huggingface_hub)
+RUN python3 -c "
+from huggingface_hub import hf_hub_download
+hf_hub_download(repo_id='myshell-ai/MeloTTS-English', filename='config.json')
+hf_hub_download(repo_id='myshell-ai/MeloTTS-English', filename='checkpoint.pth')
+print('MeloTTS English model cached!')
+" 2>&1 || echo "MeloTTS pre-download skipped"
+
+# Pre-download BERT model used by MeloTTS
+RUN python3 -c "
+from transformers import AutoTokenizer, AutoModelForMaskedLM
+AutoTokenizer.from_pretrained('bert-base-uncased')
+AutoModelForMaskedLM.from_pretrained('bert-base-uncased')
+print('BERT model cached!')
+" 2>&1 || echo "BERT pre-download skipped"
+
+# Pre-download faster-whisper model
+RUN python3 -c "from faster_whisper import WhisperModel; WhisperModel('base', device='cpu', download_root='/root/.cache/whisper')"
+
+# Copy the full project
+COPY . .
+
+# Create data directories
+RUN mkdir -p data/uploads data/output data/cloned_voices models
+
+# Remove local data to start fresh
+RUN rm -rf data/uploads/* data/output/* data/cloned_voices/* 2>/dev/null; exit 0
+
+# Expose port
+EXPOSE 7860
+
+# Use PORT env var if set (HF Spaces), default to 7860
+CMD python3 -m uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-7860}

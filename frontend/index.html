@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AudioLingua — AI-Powered Audio Translation, Text-to-Speech, Voice Cloning & Audio Studio in 30+ languages.">
+  <meta name="theme-color" content="#0A0A1A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:title" content="AudioLingua — AI-Powered Audio Translation & Voice Studio">
+  <meta property="og:description" content="Translate audio, generate speech, clone voices, create podcasts, dub videos — all powered by cutting-edge AI in 28+ languages.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aliahasan399222-audiolingua.hf.space">
+  <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237C3AED'/></svg>">
+  <title>AudioLingua — AI-Powered Audio Translation & Voice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ─── Landing Page Styles ─────────────────────────────────────────────── */
+    .landing-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 15, 0.75);
+      backdrop-filter: blur(28px) saturate(1.4);
+      -webkit-backdrop-filter: blur(28px) saturate(1.4);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.10);
+    }
+    .landing-nav::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2), transparent);
+      pointer-events: none;
+    }
+    .landing-nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .landing-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .landing-nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: color var(--transition);
+      letter-spacing: 0.01em;
+    }
+    .landing-nav-links a:hover { color: var(--text); }
+    .landing-nav-links a.nav-cta {
+      padding: 8px 20px;
+      background: linear-gradient(135deg, var(--purple-600), var(--purple-700));
+      border-radius: var(--radius);
+      color: #fff;
+      font-weight: 700;
+    }
+    .landing-nav-links a.nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 24px var(--glow-purple);
+    }
+    .features-dropdown {
+      position: relative;
+      cursor: pointer;
+    }
+    .features-dropdown:hover .features-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .features-dropdown-trigger {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--font);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+    }
+    .features-dropdown-trigger:hover { color: var(--text); }
+    .features-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(12, 12, 30, 0.95);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 8px;
+      min-width: 240px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition);
+      z-index: 50;
+      box-shadow: var(--shadow-lg);
+    }
+    .features-dropdown-menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all var(--transition-fast);
+    }
+    .features-dropdown-menu a:hover {
+      background: rgba(139, 92, 246, 0.08);
+      color: var(--text);
+    }
+    .features-dropdown-menu a .f-icon {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    /* ─── Hero ────────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(124, 58, 237, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 45% at 80% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 30% at 50% 80%, rgba(251, 191, 36, 0.05) 0%, transparent 50%);
+      animation: heroBgShift 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroBgShift {
+      0% { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1.1) rotate(3deg); }
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.18);
+      border-radius: 99px;
+      font-size: 0.78rem;
+      color: var(--cyan-400);
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald-500);
+      animation: pulseDot 2s ease-in-out infinite;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 0%, var(--purple-400) 30%, var(--cyan-400) 60%, var(--amber-400) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+      font-weight: 400;
+      min-height: 3.4em;
+    }
+    .hero-sub .typed-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--purple-400);
+      margin-left: 2px;
+      animation: blink 1s step-end infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-actions .btn {
+      width: auto;
+      margin-top: 0;
+      padding: 16px 36px;
+      font-size: 1rem;
+    }
+    .hero-actions .btn-secondary {
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .hero-actions .btn-secondary:hover {
+      background: rgba(139, 92, 246, 0.15);
+      border-color: var(--purple-500);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 24px var(--glow-purple);
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* ─── Waveform ─────────────────────────────────────────────────────────── */
+    .hero-waveform {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 120px;
+      z-index: 1;
+      overflow: hidden;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .hero-waveform svg { width: 100%; height: 100%; }
+    .wave-bar { transition: height 0.15s ease; }
+
+    /* ─── Floating Bars ───────────────────────────────────────────────────── */
+    .floating-bars {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .floating-bar {
+      position: absolute;
+      bottom: -10%;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(to top, transparent, var(--purple-500), var(--cyan-400));
+      opacity: 0.06;
+    }
+
+    /* ─── Cursor Glow ─────────────────────────────────────────────────────── */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.07), transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    /* ─── Scroll Reveal ────────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── Sections ────────────────────────────────────────────────────────── */
+    .landing-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--purple-400);
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ─── Language Flag Bar ────────────────────────────────────────────────── */
+    .lang-bar-section {
+      padding: 32px 0;
+      overflow: hidden;
+      background: linear-gradient(90deg, transparent, rgba(124, 58, 237, 0.03), transparent);
+      border-top: 1px solid rgba(139, 92, 246, 0.06);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.06);
+      position: relative;
+    }
+    .lang-bar-section::before,
+    .lang-bar-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .lang-bar-section::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(7, 7, 15, 1) 0%, transparent 100%);
+    }
+    .lang-bar-section::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(7, 7, 15, 1) 0%, transparent 100%);
+    }
+    .lang-bar-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .lang-bar-label {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--purple-400);
+      margin-bottom: 20px;
+    }
+    .lang-bar-track {
+      display: flex;
+      gap: 20px;
+      width: max-content;
+    }
+    .lang-bar-track.row-1 {
+      animation: langScroll 60s linear infinite;
+    }
+    .lang-bar-track.row-2 {
+      animation: langScrollRev 60s linear infinite;
+    }
+    @keyframes langScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes langScrollRev {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .lang-bar-inner:hover .lang-bar-track {
+      animation-play-state: paused;
+    }
+    .lang-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: rgba(139, 92, 246, 0.06);
+      border: 1px solid rgba(139, 92, 246, 0.10);
+      border-radius: 14px;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .lang-item:hover {
+      background: rgba(139, 92, 246, 0.12);
+      border-color: rgba(139, 92, 246, 0.25);
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 6px 24px var(--glow-purple);
+    }
+    .lang-flag {
+      font-size: 2rem;
+      line-height: 1;
+      display: inline-block;
+    }
+    @media (max-width: 768px) {
+      .lang-bar-section::before,
+      .lang-bar-section::after { width: 40px; }
+      .lang-item { width: 48px; height: 48px; border-radius: 10px; }
+      .lang-flag { font-size: 1.5rem; }
+      .lang-bar-track { gap: 12px; }
+    }
+
+    /* ─── Voice Style Bar ──────────────────────────────────────────────────── */
+    .voice-bar-section {
+      padding: 32px 0 40px;
+      overflow: hidden;
+      background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.03), transparent);
+      border-bottom: 1px solid rgba(6, 182, 212, 0.06);
+      position: relative;
+    }
+    .voice-bar-section::before,
+    .voice-bar-section::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .voice-bar-section::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(7, 7, 15, 1) 0%, transparent 100%);
+    }
+    .voice-bar-section::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(7, 7, 15, 1) 0%, transparent 100%);
+    }
+    .voice-bar-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .voice-bar-label {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--cyan-400);
+      margin-bottom: 18px;
+    }
+    .voice-bar-track {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+    }
+    .voice-bar-track.row-1 {
+      animation: voiceScroll 70s linear infinite;
+    }
+    .voice-bar-track.row-2 {
+      animation: voiceScrollRev 70s linear infinite;
+    }
+    @keyframes voiceScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes voiceScrollRev {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .voice-bar-inner:hover .voice-bar-track {
+      animation-play-state: paused;
+    }
+    .v-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: rgba(6, 182, 212, 0.05);
+      border: 1px solid rgba(6, 182, 212, 0.10);
+      border-radius: 12px;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .v-item:hover {
+      background: rgba(6, 182, 212, 0.12);
+      border-color: rgba(6, 182, 212, 0.25);
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 6px 24px rgba(6, 182, 212, 0.2);
+    }
+    .v-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      display: inline-block;
+    }
+    @media (max-width: 768px) {
+      .voice-bar-section::before,
+      .voice-bar-section::after { width: 40px; }
+      .v-item { width: 40px; height: 40px; border-radius: 9px; }
+      .v-icon { font-size: 1.15rem; }
+      .voice-bar-track { gap: 10px; }
+    }
+
+    /* ─── Features Grid ───────────────────────────────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 400px) { .features-grid { grid-template-columns: 1fr; } }
+    .feature-card {
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(1.2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      perspective: 800px;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), rgba(6, 182, 212, 0.3), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .feature-card:hover {
+      border-color: var(--border-light);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 48px rgba(139, 92, 246, 0.15);
+    }
+    .feature-card-inner {
+      padding: 28px;
+      transition: transform 0.2s cubic-bezier(0.03, 0.98, 0.52, 0.99);
+      will-change: transform;
+    }
+    .feature-card-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      border-radius: var(--radius);
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      color: var(--purple-400);
+    }
+    .feature-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .feature-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+    .feature-card-arrow {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      color: var(--text-dim);
+      transition: all var(--transition);
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    .feature-card:hover .feature-card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+      color: var(--purple-400);
+    }
+
+    /* ─── How It Works ────────────────────────────────────────────────────── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    @media (max-width: 768px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-card {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      position: relative;
+      transition: all var(--transition);
+    }
+    .step-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+    .step-number {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--purple-600), var(--purple-700));
+      color: #fff;
+      box-shadow: 0 4px 20px var(--glow-purple);
+    }
+    .step-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .step-card p {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    /* ─── CTA ──────────────────────────────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      padding: 80px 24px;
+      position: relative;
+    }
+    .cta-section .hero-bg {
+      background:
+        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 30% 70%, rgba(6, 182, 212, 0.06) 0%, transparent 55%);
+    }
+    .cta-section .btn { width: auto; margin-top: 0; padding: 16px 40px; font-size: 1.05rem; }
+    .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+    .cta-section p { color: var(--text-muted); margin-bottom: 28px; font-size: 1rem; }
+
+    /* ─── Mobile ──────────────────────────────────────────────────────────── */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 8px;
+      min-height: 40px;
+      min-width: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: background var(--transition-fast);
+    }
+    .mobile-menu-btn:hover { background: rgba(139, 92, 246, 0.08); }
+    .mobile-menu-btn svg { transition: transform var(--transition-fast); }
+    .landing-nav-links.open + .mobile-menu-btn svg { transform: rotate(90deg); }
+    @media (max-width: 768px) {
+      .mobile-menu-btn { display: flex; }
+      .landing-nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(7, 7, 15, 0.96);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        padding: 12px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+      }
+      .landing-nav-links.open { display: flex; animation: fadeIn 0.2s ease-out; }
+      .landing-nav-inner { position: relative; flex-wrap: wrap; }
+      .landing-nav-links a,
+      .landing-nav-links button {
+        padding: 12px 14px !important;
+        font-size: 0.85rem !important;
+        border-radius: var(--radius);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+      .landing-nav-links a:hover,
+      .landing-nav-links button:hover {
+        background: rgba(139, 92, 246, 0.08);
+      }
+      .landing-nav-links a.nav-cta {
+        margin-top: 8px;
+        justify-content: center;
+      }
+      .features-dropdown { width: 100%; }
+      .features-dropdown-trigger {
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px 14px !important;
+        font-size: 0.85rem !important;
+        min-height: 44px;
+      }
+      .features-dropdown-menu {
+        position: static;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+        min-width: auto;
+        background: transparent;
+        box-shadow: none;
+        padding: 0 0 0 8px;
+        border: none;
+      }
+      .features-dropdown.open .features-dropdown-menu { display: block; }
+      .features-dropdown-menu a {
+        padding: 10px 14px !important;
+        min-height: 42px;
+      }
+      .hero { padding: 56px 18px 36px; min-height: auto; }
+      .hero-bg { animation: none; }
+      .hero-title { font-size: clamp(1.9rem, 8vw, 2.6rem); line-height: 1.12; text-wrap: balance; }
+      .hero-title br { display: none; }
+      .hero-sub { font-size: 0.95rem; margin-bottom: 24px; min-height: 0; }
+      .hero-actions { flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 340px; margin: 0 auto; }
+      .hero-actions .btn { width: 100%; max-width: none; padding: 15px 24px; }
+      .hero-actions .btn-secondary { width: 100%; max-width: none; }
+      .hero-stats { gap: 20px; margin-top: 40px; }
+      .hero-stat-value { font-size: 1.5rem; }
+      .hero-badge { font-size: 0.7rem; padding: 4px 12px; }
+      .hero-waveform { height: 60px; opacity: 0.08; }
+      .landing-section { padding: 48px 16px; }
+      .section-heading { font-size: clamp(1.5rem, 6vw, 2rem); }
+      .section-sub { font-size: 0.88rem; margin-bottom: 32px; }
+      .features-grid { gap: 14px; grid-template-columns: 1fr; }
+      .feature-card-inner { padding: 20px; }
+      .feature-card-icon { width: 40px; height: 40px; }
+      .feature-card-icon svg { width: 20px; height: 20px; }
+      .feature-card h3 { font-size: 1rem; }
+      .feature-card p { font-size: 0.82rem; }
+      .cta-section { padding: 48px 16px; }
+      .cta-section h2 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="floating-bars" aria-hidden="true" id="floatingBars"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ─── Navigation ─── -->
+  <nav class="landing-nav">
+    <div class="landing-nav-inner">
+      <a href="/" class="logo" style="text-decoration:none;">
+        <div class="logo-icon-wrapper">
+          <div class="logo-glow"></div>
+          <svg class="logo-icon" width="40" height="40" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="38" height="38" rx="13" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/>
+            <path d="M14 27C16 29 20 30 25 27" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M13 17C15 21 19 23 25 23" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 14C19 18 23 20 27 20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M25 12V32" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 12H34" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="40" y2="40">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#0891B2"/>
+              </linearGradient>
+              <linearGradient id="logoStroke" x1="2" y1="2" x2="40" y2="40">
+                <stop stop-color="#A78BFA"/>
+                <stop offset="0.5" stop-color="#22D3EE"/>
+                <stop offset="1" stop-color="#FBBF24"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>AudioLingua</h1>
+          <span class="tagline">AI-Powered Audio Studio</span>
+        </div>
+      </a>
+      <button class="mobile-menu-btn" onclick="document.querySelector('.landing-nav-links').classList.toggle('open')" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="landing-nav-links">
+        <a href="/">Home</a>
+        <div class="features-dropdown">
+          <button class="features-dropdown-trigger" onclick="this.parentElement.classList.toggle('open')">
+            Features <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+          <div class="features-dropdown-menu">
+            <a href="/translate"><span class="f-icon">🌐</span> Translate Audio</a>
+            <a href="/tts"><span class="f-icon">🔊</span> Text to Speech</a>
+            <a href="/clone"><span class="f-icon">🧬</span> Voice Clone</a>
+            <a href="/emotion-curve"><span class="f-icon">🎭</span> Emotion Curve</a>
+            <a href="/podcast"><span class="f-icon">🎙️</span> Podcast Studio</a>
+            <a href="/dialogue"><span class="f-icon">💬</span> Voice Dialogue</a>
+            <a href="/dubbing"><span class="f-icon">🎬</span> Video Dubbing</a>
+            <a href="/emotion-stt"><span class="f-icon">📝</span> Emotion STT</a>
+            <a href="/face-swap"><span class="f-icon">🔄</span> Audio Face Swap</a>
+          </div>
+        </div>
+        <a href="/studio">Studio</a>
+        <a href="/translate" class="nav-cta">Try Translate</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-waveform">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" id="waveformSvg">
+        <rect class="wave-bar" x="10" y="60" width="12" height="10" fill="var(--purple-500)" opacity="0.5"/>
+        <rect class="wave-bar" x="26" y="45" width="12" height="30" fill="var(--purple-500)" opacity="0.5"/>
+        <rect class="wave-bar" x="42" y="30" width="12" height="60" fill="var(--cyan-400)" opacity="0.4"/>
+        <rect class="wave-bar" x="58" y="35" width="12" height="50" fill="var(--purple-400)" opacity="0.5"/>
+        <rect class="wave-bar" x="74" y="20" width="12" height="80" fill="var(--cyan-400)" opacity="0.3"/>
+        <rect class="wave-bar" x="90" y="25" width="12" height="70" fill="var(--purple-500)" opacity="0.5"/>
+        <rect class="wave-bar" x="106" y="40" width="12" height="40" fill="var(--amber-400)" opacity="0.3"/>
+        <rect class="wave-bar" x="122" y="50" width="12" height="20" fill="var(--purple-400)" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> v2.0 Online — 28 Languages</div>
+      <h1 class="hero-title">AudioLingua<br>AI-Powered Audio Translation &amp; Voice Studio</h1>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="hero-actions">
+        <a href="/studio" class="btn btn-primary">
+          <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+          Launch Studio
+        </a>
+        <a href="#features" class="btn btn-secondary">Explore Features</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-value" data-target="28">0</div><div class="hero-stat-label">Languages</div></div>
+        <div class="hero-stat"><div class="hero-stat-value" data-target="94">0</div><div class="hero-stat-label">Voices</div></div>
+        <div class="hero-stat"><div class="hero-stat-value" data-target="9">0</div><div class="hero-stat-label">AI Features</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Language Flag Bar ─── -->
+  <section class="lang-bar-section reveal">
+    <div class="lang-bar-label reveal reveal-delay-1">✦ 29 Supported Languages</div>
+    <div class="lang-bar-inner">
+      <!-- Row 1: scrolls left -->
+      <div class="lang-bar-track row-1">
+        <div class="lang-item"><span class="lang-flag">🇬🇧</span></div>
+        <div class="lang-item"><span class="lang-flag">🇪🇸</span></div>
+        <div class="lang-item"><span class="lang-flag">🇫🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇩🇪</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇹</span></div>
+        <div class="lang-item"><span class="lang-flag">🇵🇹</span></div>
+        <div class="lang-item"><span class="lang-flag">🇷🇺</span></div>
+        <div class="lang-item"><span class="lang-flag">🇯🇵</span></div>
+        <div class="lang-item"><span class="lang-flag">🇰🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇨🇳</span></div>
+        <div class="lang-item"><span class="lang-flag">🇸🇦</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇳</span></div>
+        <div class="lang-item"><span class="lang-flag">🇧🇩</span></div>
+        <div class="lang-item"><span class="lang-flag">🇹🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇳🇱</span></div>
+        <!-- duplicate -->
+        <div class="lang-item"><span class="lang-flag">🇬🇧</span></div>
+        <div class="lang-item"><span class="lang-flag">🇪🇸</span></div>
+        <div class="lang-item"><span class="lang-flag">🇫🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇩🇪</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇹</span></div>
+        <div class="lang-item"><span class="lang-flag">🇵🇹</span></div>
+        <div class="lang-item"><span class="lang-flag">🇷🇺</span></div>
+        <div class="lang-item"><span class="lang-flag">🇯🇵</span></div>
+        <div class="lang-item"><span class="lang-flag">🇰🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇨🇳</span></div>
+        <div class="lang-item"><span class="lang-flag">🇸🇦</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇳</span></div>
+        <div class="lang-item"><span class="lang-flag">🇧🇩</span></div>
+        <div class="lang-item"><span class="lang-flag">🇹🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇳🇱</span></div>
+      </div>
+      <!-- Row 2: scrolls right -->
+      <div class="lang-bar-track row-2">
+        <div class="lang-item"><span class="lang-flag">🇵🇱</span></div>
+        <div class="lang-item"><span class="lang-flag">🇸🇪</span></div>
+        <div class="lang-item"><span class="lang-flag">🇩🇰</span></div>
+        <div class="lang-item"><span class="lang-flag">🇫🇮</span></div>
+        <div class="lang-item"><span class="lang-flag">🇬🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇱</span></div>
+        <div class="lang-item"><span class="lang-flag">🇹🇭</span></div>
+        <div class="lang-item"><span class="lang-flag">🇻🇳</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇩</span></div>
+        <div class="lang-item"><span class="lang-flag">🇲🇾</span></div>
+        <div class="lang-item"><span class="lang-flag">🇷🇴</span></div>
+        <div class="lang-item"><span class="lang-flag">🇨🇿</span></div>
+        <div class="lang-item"><span class="lang-flag">🇭🇺</span></div>
+        <div class="lang-item"><span class="lang-flag">🇺🇦</span></div>
+        <!-- duplicate -->
+        <div class="lang-item"><span class="lang-flag">🇵🇱</span></div>
+        <div class="lang-item"><span class="lang-flag">🇸🇪</span></div>
+        <div class="lang-item"><span class="lang-flag">🇩🇰</span></div>
+        <div class="lang-item"><span class="lang-flag">🇫🇮</span></div>
+        <div class="lang-item"><span class="lang-flag">🇬🇷</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇱</span></div>
+        <div class="lang-item"><span class="lang-flag">🇹🇭</span></div>
+        <div class="lang-item"><span class="lang-flag">🇻🇳</span></div>
+        <div class="lang-item"><span class="lang-flag">🇮🇩</span></div>
+        <div class="lang-item"><span class="lang-flag">🇲🇾</span></div>
+        <div class="lang-item"><span class="lang-flag">🇷🇴</span></div>
+        <div class="lang-item"><span class="lang-flag">🇨🇿</span></div>
+        <div class="lang-item"><span class="lang-flag">🇭🇺</span></div>
+        <div class="lang-item"><span class="lang-flag">🇺🇦</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Voice Style Bar ─── -->
+  <section class="voice-bar-section reveal">
+    <div class="voice-bar-label reveal reveal-delay-1">✦ 94 Voice Styles &amp; Effects</div>
+    <div class="voice-bar-inner">
+      <!-- Row 1: Natural Voices -->
+      <div class="voice-bar-track row-1">
+        <div class="v-item"><span class="v-icon">✨</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👧</span></div>
+        <div class="v-item"><span class="v-icon">👵</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👦</span></div>
+        <div class="v-item"><span class="v-icon">👴</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span></div>
+        <div class="v-item"><span class="v-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span></div>
+        <div class="v-item"><span class="v-icon">☘️</span></div>
+        <div class="v-item"><span class="v-icon">☘️</span></div>
+        <div class="v-item"><span class="v-icon">🇿🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇿🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇿</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇿</span></div>
+        <div class="v-item"><span class="v-icon">🇨🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇨🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇸🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇸🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇰🇪</span></div>
+        <div class="v-item"><span class="v-icon">🇰🇪</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇵🇭</span></div>
+        <div class="v-item"><span class="v-icon">🇵🇭</span></div>
+        <div class="v-item"><span class="v-icon">🎙️</span></div>
+        <div class="v-item"><span class="v-icon">📢</span></div>
+        <div class="v-item"><span class="v-icon">📖</span></div>
+        <div class="v-item"><span class="v-icon">🧘</span></div>
+        <div class="v-item"><span class="v-icon">🤵</span></div>
+        <div class="v-item"><span class="v-icon">💃</span></div>
+        <div class="v-item"><span class="v-icon">🕵️</span></div>
+        <div class="v-item"><span class="v-icon">👶</span></div>
+        <div class="v-item"><span class="v-icon">🗣️</span></div>
+        <div class="v-item"><span class="v-icon">🏋️</span></div>
+        <!-- dup -->
+        <div class="v-item"><span class="v-icon">✨</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👧</span></div>
+        <div class="v-item"><span class="v-icon">👵</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👩</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👦</span></div>
+        <div class="v-item"><span class="v-icon">👴</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">👨</span></div>
+        <div class="v-item"><span class="v-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span></div>
+        <div class="v-item"><span class="v-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span></div>
+        <div class="v-item"><span class="v-icon">☘️</span></div>
+        <div class="v-item"><span class="v-icon">☘️</span></div>
+        <div class="v-item"><span class="v-icon">🇿🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇿🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇿</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇿</span></div>
+        <div class="v-item"><span class="v-icon">🇨🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇨🇦</span></div>
+        <div class="v-item"><span class="v-icon">🇸🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇸🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇰🇪</span></div>
+        <div class="v-item"><span class="v-icon">🇰🇪</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇳🇬</span></div>
+        <div class="v-item"><span class="v-icon">🇵🇭</span></div>
+        <div class="v-item"><span class="v-icon">🇵🇭</span></div>
+        <div class="v-item"><span class="v-icon">🎙️</span></div>
+        <div class="v-item"><span class="v-icon">📢</span></div>
+        <div class="v-item"><span class="v-icon">📖</span></div>
+        <div class="v-item"><span class="v-icon">🧘</span></div>
+        <div class="v-item"><span class="v-icon">🤵</span></div>
+        <div class="v-item"><span class="v-icon">💃</span></div>
+        <div class="v-item"><span class="v-icon">🕵️</span></div>
+        <div class="v-item"><span class="v-icon">👶</span></div>
+        <div class="v-item"><span class="v-icon">🗣️</span></div>
+        <div class="v-item"><span class="v-icon">🏋️</span></div>
+      </div>
+      <!-- Row 2: Effect Voices -->
+      <div class="voice-bar-track row-2">
+        <div class="v-item"><span class="v-icon">🤖</span></div>
+        <div class="v-item"><span class="v-icon">🐿️</span></div>
+        <div class="v-item"><span class="v-icon">🎈</span></div>
+        <div class="v-item"><span class="v-icon">👹</span></div>
+        <div class="v-item"><span class="v-icon">🤫</span></div>
+        <div class="v-item"><span class="v-icon">🔄</span></div>
+        <div class="v-item"><span class="v-icon">👽</span></div>
+        <div class="v-item"><span class="v-icon">🎺</span></div>
+        <div class="v-item"><span class="v-icon">🌊</span></div>
+        <div class="v-item"><span class="v-icon">👻</span></div>
+        <div class="v-item"><span class="v-icon">📻</span></div>
+        <div class="v-item"><span class="v-icon">🏛️</span></div>
+        <div class="v-item"><span class="v-icon">📞</span></div>
+        <div class="v-item"><span class="v-icon">🧛</span></div>
+        <div class="v-item"><span class="v-icon">🧙</span></div>
+        <div class="v-item"><span class="v-icon">👾</span></div>
+        <div class="v-item"><span class="v-icon">📡</span></div>
+        <div class="v-item"><span class="v-icon">👮</span></div>
+        <div class="v-item"><span class="v-icon">🌀</span></div>
+        <div class="v-item"><span class="v-icon">🔥</span></div>
+        <div class="v-item"><span class="v-icon">💧</span></div>
+        <div class="v-item"><span class="v-icon">👹</span></div>
+        <div class="v-item"><span class="v-icon">🤖</span></div>
+        <div class="v-item"><span class="v-icon">🎪</span></div>
+        <div class="v-item"><span class="v-icon">📼</span></div>
+        <div class="v-item"><span class="v-icon">🌪️</span></div>
+        <div class="v-item"><span class="v-icon">🐱</span></div>
+        <div class="v-item"><span class="v-icon">🐻</span></div>
+        <div class="v-item"><span class="v-icon">🧸</span></div>
+        <div class="v-item"><span class="v-icon">📡</span></div>
+        <div class="v-item"><span class="v-icon">🎤</span></div>
+        <div class="v-item"><span class="v-icon">🔊</span></div>
+        <div class="v-item"><span class="v-icon">💿</span></div>
+        <div class="v-item"><span class="v-icon">🎻</span></div>
+        <div class="v-item"><span class="v-icon">⛪</span></div>
+        <div class="v-item"><span class="v-icon">🟡</span></div>
+        <div class="v-item"><span class="v-icon">⭐</span></div>
+        <div class="v-item"><span class="v-icon">🐭</span></div>
+        <div class="v-item"><span class="v-icon">🍩</span></div>
+        <div class="v-item"><span class="v-icon">🙏</span></div>
+        <div class="v-item"><span class="v-icon">🦆</span></div>
+        <div class="v-item"><span class="v-icon">🛹</span></div>
+        <div class="v-item"><span class="v-icon">👴</span></div>
+        <div class="v-item"><span class="v-icon">🌿</span></div>
+        <div class="v-item"><span class="v-icon">🌙</span></div>
+        <div class="v-item"><span class="v-icon">🐕</span></div>
+        <div class="v-item"><span class="v-icon">🍥</span></div>
+        <div class="v-item"><span class="v-icon">🏀</span></div>
+        <div class="v-item"><span class="v-icon">⚡</span></div>
+        <div class="v-item"><span class="v-icon">🐼</span></div>
+        <div class="v-item"><span class="v-icon">👢</span></div>
+        <!-- dup -->
+        <div class="v-item"><span class="v-icon">🤖</span></div>
+        <div class="v-item"><span class="v-icon">🐿️</span></div>
+        <div class="v-item"><span class="v-icon">🎈</span></div>
+        <div class="v-item"><span class="v-icon">👹</span></div>
+        <div class="v-item"><span class="v-icon">🤫</span></div>
+        <div class="v-item"><span class="v-icon">🔄</span></div>
+        <div class="v-item"><span class="v-icon">👽</span></div>
+        <div class="v-item"><span class="v-icon">🎺</span></div>
+        <div class="v-item"><span class="v-icon">🌊</span></div>
+        <div class="v-item"><span class="v-icon">👻</span></div>
+        <div class="v-item"><span class="v-icon">📻</span></div>
+        <div class="v-item"><span class="v-icon">🏛️</span></div>
+        <div class="v-item"><span class="v-icon">📞</span></div>
+        <div class="v-item"><span class="v-icon">🧛</span></div>
+        <div class="v-item"><span class="v-icon">🧙</span></div>
+        <div class="v-item"><span class="v-icon">👾</span></div>
+        <div class="v-item"><span class="v-icon">📡</span></div>
+        <div class="v-item"><span class="v-icon">👮</span></div>
+        <div class="v-item"><span class="v-icon">🌀</span></div>
+        <div class="v-item"><span class="v-icon">🔥</span></div>
+        <div class="v-item"><span class="v-icon">💧</span></div>
+        <div class="v-item"><span class="v-icon">👹</span></div>
+        <div class="v-item"><span class="v-icon">🤖</span></div>
+        <div class="v-item"><span class="v-icon">🎪</span></div>
+        <div class="v-item"><span class="v-icon">📼</span></div>
+        <div class="v-item"><span class="v-icon">🌪️</span></div>
+        <div class="v-item"><span class="v-icon">🐱</span></div>
+        <div class="v-item"><span class="v-icon">🐻</span></div>
+        <div class="v-item"><span class="v-icon">🧸</span></div>
+        <div class="v-item"><span class="v-icon">📡</span></div>
+        <div class="v-item"><span class="v-icon">🎤</span></div>
+        <div class="v-item"><span class="v-icon">🔊</span></div>
+        <div class="v-item"><span class="v-icon">💿</span></div>
+        <div class="v-item"><span class="v-icon">🎻</span></div>
+        <div class="v-item"><span class="v-icon">⛪</span></div>
+        <div class="v-item"><span class="v-icon">🟡</span></div>
+        <div class="v-item"><span class="v-icon">⭐</span></div>
+        <div class="v-item"><span class="v-icon">🐭</span></div>
+        <div class="v-item"><span class="v-icon">🍩</span></div>
+        <div class="v-item"><span class="v-icon">🙏</span></div>
+        <div class="v-item"><span class="v-icon">🦆</span></div>
+        <div class="v-item"><span class="v-icon">🛹</span></div>
+        <div class="v-item"><span class="v-icon">👴</span></div>
+        <div class="v-item"><span class="v-icon">🌿</span></div>
+        <div class="v-item"><span class="v-icon">🌙</span></div>
+        <div class="v-item"><span class="v-icon">🐕</span></div>
+        <div class="v-item"><span class="v-icon">🍥</span></div>
+        <div class="v-item"><span class="v-icon">🏀</span></div>
+        <div class="v-item"><span class="v-icon">⚡</span></div>
+        <div class="v-item"><span class="v-icon">🐼</span></div>
+        <div class="v-item"><span class="v-icon">👢</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Features Section ─── -->
+  <section class="landing-section reveal" id="features">
+    <div class="section-label reveal reveal-delay-1">✦ Features</div>
+    <h2 class="section-heading reveal reveal-delay-2">Everything you need for audio</h2>
+    <p class="section-sub reveal reveal-delay-3">From translation to voice cloning, podcast creation to emotion-aware speech — AudioLingua puts a full AI audio studio in your browser.</p>
+    <div class="features-grid">
+      <a href="/translate" class="feature-card reveal reveal-delay-1">
+        <div class="feature-card-inner"><div class="feature-card-icon">🌐</div><div class="feature-card-title">Translate Audio</div><div class="feature-card-desc">Upload audio or video and translate it into 28+ languages with AI voice cloning, preserving the original speaker's tone.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/tts" class="feature-card reveal reveal-delay-2">
+        <div class="feature-card-inner"><div class="feature-card-icon">🔊</div><div class="feature-card-title">Text to Speech</div><div class="feature-card-desc">Convert text into natural-sounding speech with 94 voices, multiple emotions, and support for 28 languages.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/clone" class="feature-card reveal reveal-delay-3">
+        <div class="feature-card-inner"><div class="feature-card-icon">🧬</div><div class="feature-card-title">Voice Clone</div><div class="feature-card-desc">Upload a 5-15 second voice sample to clone any voice, then use it in TTS, translation, and more.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/emotion-curve" class="feature-card reveal reveal-delay-1">
+        <div class="feature-card-inner"><div class="feature-card-icon">🎭</div><div class="feature-card-title">Emotion Curve</div><div class="feature-card-desc">Assign different emotions to segments of your text for expressive, nuanced speech delivery.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/podcast" class="feature-card reveal reveal-delay-2">
+        <div class="feature-card-inner"><div class="feature-card-icon">🎙️</div><div class="feature-card-title">Podcast Studio</div><div class="feature-card-desc">Create multi-speaker podcast dialogues with different voices — AI-powered script by GLM 5.2.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/dialogue" class="feature-card reveal reveal-delay-3">
+        <div class="feature-card-inner"><div class="feature-card-icon">💬</div><div class="feature-card-title">Voice Dialogue</div><div class="feature-card-desc">Have a real-time voice conversation with the AI — powered by GLM 5.2 with multiple personalities.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/dubbing" class="feature-card reveal reveal-delay-1">
+        <div class="feature-card-inner"><div class="feature-card-icon">🎬</div><div class="feature-card-title">Video Dubbing</div><div class="feature-card-desc">Upload a video and dub it into another language with AI voice cloning for natural results.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/emotion-stt" class="feature-card reveal reveal-delay-2">
+        <div class="feature-card-inner"><div class="feature-card-icon">📝</div><div class="feature-card-title">Emotion STT</div><div class="feature-card-desc">Transcribe audio with emotion detection — words are color-coded by sentiment for rich analysis.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+      <a href="/face-swap" class="feature-card reveal reveal-delay-3">
+        <div class="feature-card-inner"><div class="feature-card-icon">🔄</div><div class="feature-card-title">Audio Face Swap</div><div class="feature-card-desc">Swap the voice in one audio file with the voice characteristics of another — perfect for content creation.</div><svg class="feature-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ─── How It Works ─── -->
+  <section class="landing-section reveal">
+    <div class="section-label reveal reveal-delay-1">✦ How It Works</div>
+    <h2 class="section-heading reveal reveal-delay-2">Three simple steps</h2>
+    <p class="section-sub reveal reveal-delay-3">Get started with AudioLingua in minutes. No complex setup required.</p>
+    <div class="steps-grid">
+      <div class="step-card reveal reveal-delay-1">
+        <div class="step-number">1</div>
+        <h3>Choose Your Tool</h3>
+        <p>Select from 9 AI-powered audio tools — translation, TTS, voice cloning, podcast studio, and more. Each tool is designed for a specific task.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <div class="step-number">2</div>
+        <h3>Upload or Type</h3>
+        <p>Upload audio/video files up to 200 MB, type text for TTS, or describe your podcast topic. Our AI handles the rest.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-3">
+        <div class="step-number">3</div>
+        <h3>Download &amp; Use</h3>
+        <p>Get your result as a high-quality MP3 audio or MP4 video file, ready to download and use anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section reveal" style="position:relative;">
+    <div class="hero-bg" style="position:absolute;inset:0;z-index:0;"></div>
+    <div style="position:relative;z-index:1;">
+      <div class="section-label">✦ Ready?</div>
+      <h2>Start creating with AudioLingua</h2>
+      <p>Launch the full studio with all 9 features or explore individual tools.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="/studio" class="btn btn-primary">
+          <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+          Launch Studio
+        </a>
+        <a href="/translate" class="btn btn-secondary" style="display:inline-flex;align-items:center;gap:9px;padding:16px 36px;font-family:var(--font);font-size:1rem;font-weight:600;border:none;border-radius:var(--radius);cursor:pointer;transition:all var(--transition);text-decoration:none;background:rgba(139,92,246,0.08);border:1px solid var(--border);color:var(--text);">Try Translate First</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ─── -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="36" height="36" rx="12" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/>
+          <path d="M14 26C16 28 20 29 24 26" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M13 16C15 20 19 22 24 22" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M17 14C19 18 22 20 26 20" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M24 12V30" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M16 12H32" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>AudioLingua Engine</span>
+      </div>
+      <p class="footer-tech">
+        <span class="tech-badge">FFmpeg</span>
+        <span class="tech-badge">Whisper</span>
+        <span class="tech-badge">Edge-TTS</span>
+        <span class="tech-badge">XTTS-v2</span>
+        <span class="tech-badge">GLM 5.2</span>
+        <span class="tech-badge">FastAPI</span>
+        <span class="tech-badge">Python</span>
+      </p>
+      <p class="footer-copy">© 2026 AudioLingua — Speech Translation, Synthesis &amp; Voice Cloning</p>
+    </div>
+  </footer>
+
+<script>
+// ─── Typewriter Effect ───────────────────────────────────────────────────
+const phrases = [
+  "Translate audio into 28+ languages with original voice preserved.",
+  "Clone any voice from just 5 seconds of audio.",
+  "Generate natural speech with 94 expressive voices.",
+  "Create full podcasts with AI-generated scripts.",
+  "Dub videos into any language automatically.",
+  "Detect emotions in speech with AI-powered STT."
+];
+let phraseIdx = 0, charIdx = 0, isDeleting = false;
+const el = document.getElementById("heroSub");
+
+function typeEffect() {
+  const current = phrases[phraseIdx];
+  if (!isDeleting) {
+    el.innerHTML = current.substring(0, charIdx + 1) + '<span class="typed-cursor"></span>';
+    charIdx++;
+    if (charIdx === current.length) { isDeleting = true; setTimeout(typeEffect, 3000); return; }
+    setTimeout(typeEffect, 40 + Math.random() * 60);
+  } else {
+    el.innerHTML = current.substring(0, charIdx) + '<span class="typed-cursor"></span>';
+    charIdx--;
+    if (charIdx === 0) { isDeleting = false; phraseIdx = (phraseIdx + 1) % phrases.length; setTimeout(typeEffect, 500); return; }
+    setTimeout(typeEffect, 20 + Math.random() * 30);
+  }
+}
+typeEffect();
+
+// ─── Animated Counters ──────────────────────────────────────────────────
+function animateCounters() {
+  document.querySelectorAll(".hero-stat-value[data-target]").forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 40));
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= target) { el.textContent = target + ""; clearInterval(interval); }
+      else el.textContent = current + "";
+    }, 40);
+  });
+}
+
+// ─── Scroll Reveal ──────────────────────────────────────────────────────
+function handleReveal() {
+  document.querySelectorAll(".reveal").forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.85) el.classList.add("visible");
+  });
+}
+
+// ─── Waveform Animation ─────────────────────────────────────────────────
+function animateWaveform() {
+  const bars = document.querySelectorAll(".wave-bar");
+  if (bars.length) {
+    bars.forEach(bar => {
+      const baseHeight = parseInt(bar.getAttribute("height")) || 40;
+      const newHeight = Math.max(5, baseHeight + (Math.random() - 0.5) * baseHeight * 0.6);
+      bar.setAttribute("height", newHeight);
+    });
+  }
+}
+setInterval(animateWaveform, 200);
+
+// ─── Floating Bars Generator ────────────────────────────────────────────
+(function() {
+  const container = document.getElementById("floatingBars");
+  if (!container) return;
+  for (let i = 0; i < 20; i++) {
+    const bar = document.createElement("div");
+    bar.className = "floating-bar";
+    const left = Math.random() * 100;
+    const height = 20 + Math.random() * 80;
+    const delay = Math.random() * 15;
+    const duration = 8 + Math.random() * 12;
+    bar.style.cssText = `left:${left}%;height:${height}px;animation:barFloat ${duration}s linear ${delay}s infinite;`;
+    container.appendChild(bar);
+  }
+})();
+
+// ─── Cursor Glow ────────────────────────────────────────────────────────
+(function() {
+  const glow = document.getElementById("cursorGlow");
+  if (!glow) return;
+  let moved = false;
+  document.addEventListener("mousemove", e => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+    if (!moved) { moved = true; glow.style.opacity = "1"; }
+  });
+  document.addEventListener("mouseleave", () => { glow.style.opacity = "0"; moved = false; });
+})();
+
+// ─── Init on Load ───────────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", () => {
+  animateCounters();
+  handleReveal();
+  window.addEventListener("scroll", handleReveal, { passive: true });
+});
+</script>
+
+<style>
+@keyframes barFloat {
+  0% { transform: translateY(0) scaleY(1); opacity: 0.06; }
+  50% { transform: translateY(-100vh) scaleY(2); opacity: 0.03; }
+  100% { transform: translateY(-200vh) scaleY(1); opacity: 0; }
+}
+</style>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+.env
+data/uploads/*
+data/output/*
+data/cloned_voices/*
+.git
+.gitignore
+*.md
+Dockerfile*
+README.md

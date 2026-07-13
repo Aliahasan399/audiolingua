@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudioLingua — Voice Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>.feature-nav{position:sticky;top:0;z-index:100;background:rgba(7,7,15,0.75);backdrop-filter:blur(28px) saturate(1.4);border-bottom:1px solid rgba(139,92,246,0.10)}.feature-nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.2),rgba(6,182,212,0.2),transparent);pointer-events:none}.feature-nav-inner{max-width:1060px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}.feature-nav-links{display:flex;align-items:center;gap:20px}.feature-nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:600;transition:color var(--transition)}.feature-nav-links a:hover{color:var(--text)}.feature-page-title{font-size:1.2rem;font-weight:700;color:var(--text)}@media(max-width:768px){.feature-nav-inner{padding:10px 16px}.feature-nav-links{gap:12px}.feature-nav-links a{font-size:.78rem}}</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="particles" aria-hidden="true"><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<nav class="feature-nav">
+  <div class="feature-nav-inner">
+    <a href="/" class="logo" style="text-decoration:none;">
+      <div class="logo-icon-wrapper"><div class="logo-glow"></div><svg class="logo-icon" width="36" height="36" viewBox="0 0 42 42" fill="none"><rect x="2" y="2" width="38" height="38" rx="13" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/><path d="M14 27C16 29 20 30 25 27" stroke="white" stroke-width="2.2"/><path d="M13 17C15 21 19 23 25 23" stroke="white" stroke-width="2.2"/><path d="M17 14C19 18 23 20 27 20" stroke="white" stroke-width="2.2"/><path d="M25 12V32" stroke="white" stroke-width="2.2"/><path d="M16 12H34" stroke="white" stroke-width="2.2"/></svg></div>
+      <div class="logo-text"><h1>AudioLingua</h1><span class="tagline">AI-Powered Audio Studio</span></div>
+    </a>
+    <div class="feature-nav-links"><a href="/">Home</a><a href="/studio">Studio</a><span class="feature-page-title">🧬 Voice Clone</span></div>
+  </div>
+</nav>
+
+<main class="main">
+  <section class="card mode-panel active" id="cloneMode">
+    <div class="panel-header">
+      <div class="panel-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+      <div><h2 class="section-title">Register Voice Clone</h2><p class="panel-subtitle">Upload a 10-30 second voice sample to create a cloned voice</p></div>
+    </div>
+    <div class="upload-zone" id="cloneUploadZone">
+      <input type="file" id="cloneFileInput" accept="audio/*,video/mp4,video/x-matroska,video/avi,video/quicktime,video/webm" hidden>
+      <div class="upload-icon">🎤</div>
+      <p class="upload-text"><strong>Click to browse</strong> or drag and drop<br><span class="upload-hint">Supports MP3, WAV, M4A, OGG, MP4 — up to 10 MB</span></p>
+    </div>
+    <div class="file-info" id="cloneFileInfo">📄 voice_sample.wav (2.4 MB)</div>
+    <div class="clone-name-row">
+      <div class="clone-name-group"><label for="cloneName">Voice Name</label><input type="text" id="cloneName" placeholder="e.g. My Voice, John, Sarah" class="clone-input"></div>
+      <div class="select-group"><label for="cloneLang">Language</label><div class="select-wrapper"><select id="cloneLang"></select><svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+    </div>
+    <button class="btn btn-primary" id="cloneRegisterBtn" disabled><span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span> Register Voice</button>
+    <div class="error-msg" id="cloneErrorMsg"></div>
+    <div class="progress-bar-wrap" id="cloneProgress" style="display:none"><div class="progress-track" id="cloneProgressTrack"><div class="progress-bar" id="cloneProgressBar" style="width:0%"></div></div><p class="progress-text" id="cloneProgressText">Registering voice…</p></div>
+    <div class="success-msg" id="cloneSuccess" style="display:none"></div>
+  </section>
+
+  <section class="card" id="clonedVoicesSection">
+    <h2 class="section-title">🧬 Your Cloned Voices</h2>
+    <p class="panel-subtitle" style="margin-top:-10px">Available for TTS, Dubbing, Podcast & Dialogue features</p>
+    <div id="clonedVoicesList"><p class="loading-msg">Loading cloned voices…</p></div>
+  </section>
+
+  <section class="card" id="vcEnginesSection">
+  <h2 class="section-title">🤖 Voice Clone Engine</h2>
+  <div id="vcEnginesInfo"><p class="loading-msg">Loading engine info…</p></div>
+  <div style="margin-top:16px;padding:14px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:12px">
+    <p style="color:var(--text-warning);font-size:0.82rem;margin:0">
+      💡 <strong>Tip for best quality:</strong> Use a <strong>10-30 second</strong> audio recording with <strong>clear speech, minimal background noise</strong>, and the same language you plan to synthesize in. Results are best when the clone language matches the target language.
+    </p>
+  </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-content"><div class="footer-brand"><svg width="20" height="20" viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" rx="12" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/><path d="M14 26C16 28 20 29 24 26" stroke="white" stroke-width="1.6"/><path d="M13 16C15 20 19 22 24 22" stroke="white" stroke-width="1.6"/><path d="M17 14C19 18 22 20 26 20" stroke="white" stroke-width="1.6"/><path d="M24 12V30" stroke="white" stroke-width="1.6"/><path d="M16 12H32" stroke="white" stroke-width="1.6"/></svg><a href="/" style="color:var(--text-muted);text-decoration:none;">AudioLingua Engine</a></div><p class="footer-tech"><span class="tech-badge">FFmpeg</span><span class="tech-badge">Whisper</span><span class="tech-badge">Edge-TTS</span><span class="tech-badge">OpenVoice V2</span><span class="tech-badge">MeloTTS</span><span class="tech-badge">GLM 5.2</span><span class="tech-badge">FastAPI</span></p><p class="footer-copy">© 2026 AudioLingua — <a href="/" style="color:var(--text-dim);text-decoration:none;">Home</a></p></div></footer>
+
+<script>
+'use strict';
+let selectedCloneFile = null; let clonedVoices = [];
+const API_BASE = '';
+const SESSION_ID = localStorage.getItem('als') || (() => { const id = crypto.randomUUID(); localStorage.setItem('als', id); return id; })();
+function apiFetch(url, opts = {}) {
+  opts.headers = opts.headers || {};
+  opts.headers['X-Session-Id'] = SESSION_ID;
+  return fetch(url, opts);
+}
+
+const cloneUploadZone = document.getElementById('cloneUploadZone');
+const cloneFileInput = document.getElementById('cloneFileInput');
+const cloneFileInfo = document.getElementById('cloneFileInfo');
+const cloneName = document.getElementById('cloneName');
+const cloneLang = document.getElementById('cloneLang');
+const cloneRegisterBtn = document.getElementById('cloneRegisterBtn');
+const cloneErrorMsg = document.getElementById('cloneErrorMsg');
+const cloneProgress = document.getElementById('cloneProgress');
+const cloneProgressBar = document.getElementById('cloneProgressBar');
+const cloneProgressText = document.getElementById('cloneProgressText');
+const cloneSuccess = document.getElementById('cloneSuccess');
+const clonedVoicesList = document.getElementById('clonedVoicesList');
+const vcEnginesInfo = document.getElementById('vcEnginesInfo');
+const toastContainer = document.getElementById('toastContainer');
+
+function showToast(msg,type,dur){if(!toastContainer)return;type=type||'error';dur=dur||6000;const icons={error:'❌',success:'✅',info:'ℹ️',warning:'⚠️'};const t=document.createElement('div');t.className='toast toast-'+type;t.innerHTML='<span class=\"toast-icon\">'+(icons[type]||'ℹ️')+'</span><span class=\"toast-content\">'+msg+'</span><button class=\"toast-close\">✕</button>';t.querySelector('.toast-close').addEventListener('click',function(){t.style.animation='toastOut 0.3s ease-in forwards';setTimeout(function(){t.remove();},300);});toastContainer.appendChild(t);setTimeout(function(){if(t.parentNode){t.style.animation='toastOut 0.3s ease-in forwards';setTimeout(function(){t.remove();},300);}},dur);}
+document.addEventListener('click',function(e){const btn=e.target.closest('.btn');if(!btn)return;const r=document.createElement('span');r.className='ripple';const rect=btn.getBoundingClientRect();const s=Math.max(rect.width,rect.height);r.style.width=r.style.height=s+'px';r.style.left=(e.clientX-rect.left-s/2)+'px';r.style.top=(e.clientY-rect.top-s/2)+'px';btn.appendChild(r);r.addEventListener('animationend',function(){r.remove();});});
+
+// Only 6 languages supported by OpenVoice V2
+const CLONE_LANGUAGES = {
+  en: {name:'English', flag:'🇬🇧', accents:['US','UK','Australian','Indian','Default']},
+  es: {name:'Spanish', flag:'🇪🇸'},
+  fr: {name:'French',  flag:'🇫🇷'},
+  zh: {name:'Chinese', flag:'🇨🇳'},
+  ja: {name:'Japanese',flag:'🇯🇵'},
+  ko: {name:'Korean',  flag:'🇰🇷'},
+};
+function populateCloneLanguages() {
+  cloneLang.innerHTML = '';
+  for (const [code, info] of Object.entries(CLONE_LANGUAGES)) {
+    const opt = document.createElement('option');
+    opt.value = code;
+    const accentStr = info.accents ? ' (' + info.accents.join(', ') + ')' : '';
+    opt.textContent = info.flag + ' ' + info.name + accentStr;
+    if (code === 'en') opt.selected = true;
+    cloneLang.appendChild(opt);
+  }
+}
+populateCloneLanguages();
+
+function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+
+cloneUploadZone.addEventListener('click', function(){ cloneFileInput.click(); });
+cloneUploadZone.addEventListener('dragover', function(e){ e.preventDefault(); cloneUploadZone.classList.add('drag-over'); });
+cloneUploadZone.addEventListener('dragleave', function(){ cloneUploadZone.classList.remove('drag-over'); });
+cloneUploadZone.addEventListener('drop', function(e){
+  e.preventDefault();
+  cloneUploadZone.classList.remove('drag-over');
+  if (e.dataTransfer.files.length) handleCloneFile(e.dataTransfer.files[0]);
+});
+cloneFileInput.addEventListener('change', function(){ if (cloneFileInput.files.length) handleCloneFile(cloneFileInput.files[0]); });
+
+function handleCloneFile(file){
+  if (file.size > 10 * 1024 * 1024) { showToast('File too large (max 10 MB).', 'error'); return; }
+  selectedCloneFile = file;
+  cloneFileInfo.textContent = '📄 ' + file.name + ' (' + (file.size / 1024 / 1024).toFixed(1) + ' MB)';
+  cloneFileInfo.style.display = 'block';
+  cloneUploadZone.querySelector('.upload-icon').textContent = '✅';
+  validateCloneForm();
+}
+
+function validateCloneForm() { cloneRegisterBtn.disabled = !(cloneFileInput.files.length > 0 && cloneName.value.trim().length > 0); }
+cloneName.addEventListener('input', validateCloneForm);
+
+cloneRegisterBtn.addEventListener('click', registerCloneVoice);
+async function registerCloneVoice() {
+  if (!selectedCloneFile || !cloneName.value.trim()) return;
+  cloneErrorMsg.style.display = 'none'; cloneSuccess.style.display = 'none'; cloneProgress.style.display = 'block'; cloneProgressText.textContent = 'Registering voice…'; cloneRegisterBtn.disabled = true;
+  const formData = new FormData();
+  formData.append('file', selectedCloneFile); formData.append('name', cloneName.value.trim()); formData.append('language', cloneLang.value);
+  try {
+    const resp = await apiFetch(API_BASE + '/api/vc/register', { method: 'POST', body: formData });
+    if (!resp.ok) { const e = await resp.json().catch(()=>({})); throw new Error(e.detail || 'Registration failed (' + resp.status + ')'); }
+    const data = await resp.json();
+    cloneProgress.style.display = 'none';
+    cloneSuccess.style.display = 'block';
+    cloneSuccess.innerHTML = '✅ Voice <strong>' + escapeHtml(data.name) + '</strong> registered successfully! (ID: ' + data.voice_id + ')';
+    selectedCloneFile = null; cloneFileInput.value = ''; cloneName.value = ''; cloneRegisterBtn.disabled = true; cloneFileInfo.style.display = 'none'; cloneUploadZone.querySelector('.upload-icon').textContent = '🎤';
+    fetchClonedVoices();
+  } catch (err) {
+    cloneProgress.style.display = 'none';
+    cloneErrorMsg.style.display = 'block';
+    cloneErrorMsg.textContent = '❌ ' + err.message;
+    cloneRegisterBtn.disabled = false;
+    showToast(err.message, 'error');
+  }
+}
+
+async function fetchClonedVoices() {
+  try {
+    const resp = await apiFetch(API_BASE + '/api/vc/voices');
+    if (!resp.ok) return;
+    clonedVoices = (await resp.json()).voices || [];
+    renderClonedVoices();
+  } catch (_) {}
+}
+
+function renderClonedVoices() {
+  if (clonedVoices.length === 0) {
+    clonedVoicesList.innerHTML = '<p class="loading-msg" style="color:var(--text-dim)">No cloned voices yet. Register one above.</p>';
+    return;
+  }
+  let html = '';
+  for (const v of clonedVoices) {
+    const langInfo = CLONE_LANGUAGES[v.language] || {flag:'🌐'};
+    html += '<div class="clone-voice-item"><span class="clone-voice-icon">🧬</span><div class="clone-voice-info"><span class="clone-voice-name">' + escapeHtml(v.name) + '</span><span class="clone-voice-meta">' + langInfo.flag + ' ' + (v.language || '?').toUpperCase() + ' · ' + new Date(v.created_at).toLocaleDateString() + '</span></div><button class="clone-voice-delete" data-id="' + v.id + '" title="Delete voice">✕</button></div>';
+  }
+  clonedVoicesList.innerHTML = html;
+  clonedVoicesList.querySelectorAll('.clone-voice-delete').forEach(btn => {
+    btn.addEventListener('click', async function(e) {
+      e.stopPropagation();
+      if (!confirm('Delete this voice?')) return;
+      try {
+        const resp = await apiFetch(API_BASE + '/api/vc/voices/' + this.dataset.id, { method: 'DELETE' });
+        if (resp.ok) { showToast('Voice deleted', 'success'); fetchClonedVoices(); }
+        else showToast('Delete failed', 'error');
+      } catch (_) { showToast('Delete failed', 'error'); }
+    });
+  });
+}
+
+async function fetchVCEngines() {
+  try {
+    const resp = await fetch(API_BASE + '/api/vc/engines');
+    if (!resp.ok) { vcEnginesInfo.innerHTML = '<p class="loading-msg" style="color:var(--text-warning)">⚠️ Engine info unavailable</p>'; return; }
+    const data = await resp.json();
+    const engines = data.engines || {};
+    let html = '';
+    for (const [key, engine] of Object.entries(engines)) {
+      const badge = engine.loaded ? '<span class="status-badge status-active">● Loaded</span>' : (engine.available ? '<span class="status-badge status-warning">◌ Available (loads on first use)</span>' : '<span class="status-badge status-error">✕ Unavailable</span>');
+      html += '<div style="margin-bottom:16px;padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;border:1px solid rgba(255,255,255,0.06)">';
+      html += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px"><strong>' + engine.name + '</strong> ' + badge + '</div>';
+      html += '<p style="color:var(--text-dim);font-size:0.8rem;margin-bottom:8px">' + (engine.note || '') + '</p>';
+      const langs = engine.languages || [];
+      html += '<div style="display:flex;flex-wrap:wrap;gap:6px">';
+      for (const lang of langs) {
+        const accentStr = lang.accents ? ' <span style="color:var(--text-dim);font-size:0.7rem">(' + lang.accents.join(', ') + ')</span>' : '';
+        html += '<span style="background:rgba(255,255,255,0.05);padding:4px 10px;border-radius:20px;font-size:0.78rem;border:1px solid rgba(255,255,255,0.06)">' + (lang.flag || '') + ' ' + lang.name + accentStr + '</span>';
+      }
+      html += '</div></div>';
+    }
+    vcEnginesInfo.innerHTML = html;
+  } catch (_) { vcEnginesInfo.innerHTML = '<p class="loading-msg" style="color:var(--text-dim)">Could not load engine info</p>'; }
+}
+
+fetchClonedVoices();
+fetchVCEngines();
+</script>
+</body>
+</html>

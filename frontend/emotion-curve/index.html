@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudioLingua — Emotion Curve</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>.feature-nav{position:sticky;top:0;z-index:100;background:rgba(7,7,15,0.75);backdrop-filter:blur(28px) saturate(1.4);border-bottom:1px solid rgba(139,92,246,0.10)}.feature-nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.2),rgba(6,182,212,0.2),transparent);pointer-events:none}.feature-nav-inner{max-width:1060px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;align-items:center}.feature-nav-links{display:flex;align-items:center;gap:20px}.feature-nav-links a{color:var(--text-muted);text-decoration:none;font-size:.85rem;font-weight:600;transition:color var(--transition)}.feature-nav-links a:hover{color:var(--text)}.feature-page-title{font-size:1.2rem;font-weight:700;color:var(--text)}@media(max-width:768px){.feature-nav-inner{padding:10px 16px}.feature-nav-links{gap:12px}.feature-nav-links a{font-size:.78rem}}</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="particles" aria-hidden="true"><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<nav class="feature-nav">
+  <div class="feature-nav-inner">
+    <a href="/" class="logo" style="text-decoration:none;">
+      <div class="logo-icon-wrapper"><div class="logo-glow"></div><svg class="logo-icon" width="36" height="36" viewBox="0 0 42 42" fill="none"><rect x="2" y="2" width="38" height="38" rx="13" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/><path d="M14 27C16 29 20 30 25 27" stroke="white" stroke-width="2.2"/><path d="M13 17C15 21 19 23 25 23" stroke="white" stroke-width="2.2"/><path d="M17 14C19 18 23 20 27 20" stroke="white" stroke-width="2.2"/><path d="M25 12V32" stroke="white" stroke-width="2.2"/><path d="M16 12H34" stroke="white" stroke-width="2.2"/></svg></div>
+      <div class="logo-text"><h1>AudioLingua</h1><span class="tagline">AI-Powered Audio Studio</span></div>
+    </a>
+    <div class="feature-nav-links"><a href="/">Home</a><a href="/studio">Studio</a><span class="feature-page-title">🎭 Emotion Curve</span></div>
+  </div>
+</nav>
+
+<main class="main">
+  <section class="card mode-panel active" id="emotionCurveMode">
+    <div class="panel-header">
+      <div class="panel-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div><h2 class="section-title">Emotion Curve</h2><p class="panel-subtitle">Assign emotions to segments of your text for expressive speech</p></div>
+    </div>
+    <div class="textarea-wrapper">
+      <textarea id="emotionCurveTextarea" placeholder="Paste your text here… The text will be split into segments, each with its own emotion." maxlength="5000"></textarea>
+      <div class="textarea-footer"><span class="char-count" id="emotionCurveCharCount">0 / 5000</span></div>
+    </div>
+    <div class="voice-row">
+      <div class="select-group voice-group">
+        <label for="voiceSelectEmotionCurve">Voice Style</label>
+        <div class="select-wrapper"><select id="voiceSelectEmotionCurve"></select><svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2"/></svg></div>
+      </div>
+      <div class="select-group">
+        <label for="emotionCurveLang">Language</label>
+        <div class="select-wrapper"><select id="emotionCurveLang"></select><svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2"/></svg></div>
+      </div>
+    </div>
+    <div id="emotionSegmentsContainer" class="emotion-segments-container"><p class="emotion-segments-hint">Enter text above, then emotions will appear per segment below.</p></div>
+    <button class="btn btn-primary" id="emotionCurveBtn" disabled><span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span> Generate with Emotion Curve</button>
+    <div class="error-msg" id="emotionCurveErrorMsg"></div>
+  </section>
+
+  <section class="card progress-card" id="progressSection" hidden>
+    <h2 class="section-title progress-title" id="progressTitle">Generating Emotion Speech…</h2>
+    <div class="visualizer" id="visualizer"><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div></div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="progress-text" id="progressText">Starting…</p>
+  </section>
+
+  <section class="card result-card" id="resultSection" hidden>
+    <div class="result-header"><span class="result-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><h2 class="section-title" id="resultTitle">Emotion Speech Generated 🎧</h2></div>
+    <div class="audio-wrapper"><audio id="audioPlayer" controls hidden></audio><video id="videoPlayer" controls hidden></video></div>
+    <button class="btn btn-download" id="downloadBtn"><span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span id="downloadLabel">Download Audio</span></button>
+  </section>
+</main>
+
+<footer class="footer"><div class="footer-content"><div class="footer-brand"><svg width="20" height="20" viewBox="0 0 40 40" fill="none"><rect x="2" y="2" width="36" height="36" rx="12" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/><path d="M14 26C16 28 20 29 24 26" stroke="white" stroke-width="1.6"/><path d="M13 16C15 20 19 22 24 22" stroke="white" stroke-width="1.6"/><path d="M17 14C19 18 22 20 26 20" stroke="white" stroke-width="1.6"/><path d="M24 12V30" stroke="white" stroke-width="1.6"/><path d="M16 12H32" stroke="white" stroke-width="1.6"/></svg><a href="/" style="color:var(--text-muted);text-decoration:none;">AudioLingua Engine</a></div><p class="footer-tech"><span class="tech-badge">FFmpeg</span><span class="tech-badge">Whisper</span><span class="tech-badge">Edge-TTS</span><span class="tech-badge">XTTS-v2</span><span class="tech-badge">GLM 5.2</span><span class="tech-badge">FastAPI</span><span class="tech-badge">Python</span></p><p class="footer-copy">© 2026 AudioLingua — <a href="/" style="color:var(--text-dim);text-decoration:none;">Home</a> · Speech Translation</p></div></footer>
+
+<script>
+'use strict';
+let currentTaskId = null; let isVideoFile = false;
+const VIDEO_EXTS = /\.(mp4|mkv|avi|mov|webm|m4v|mpg|mpeg|3gp)$/i;
+const API_BASE = '';
+
+const SESSION_ID = localStorage.getItem('als') || (() => { const id = crypto.randomUUID(); localStorage.setItem('als', id); return id; })();
+function apiFetch(url, opts = {}) {
+  opts.headers = opts.headers || {};
+  opts.headers['X-Session-Id'] = SESSION_ID;
+  return fetch(url, opts);
+}
+
+const emotionCurveTextarea = document.getElementById('emotionCurveTextarea');
+const emotionCurveCharCount = document.getElementById('emotionCurveCharCount');
+const voiceSelectEmotionCurve = document.getElementById('voiceSelectEmotionCurve');
+const emotionCurveLang = document.getElementById('emotionCurveLang');
+const emotionCurveBtn = document.getElementById('emotionCurveBtn');
+const emotionCurveErrorMsg = document.getElementById('emotionCurveErrorMsg');
+const emotionSegmentsContainer = document.getElementById('emotionSegmentsContainer');
+const progressSection = document.getElementById('progressSection');
+const progressTitle = document.getElementById('progressTitle');
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
+const resultSection = document.getElementById('resultSection');
+const resultTitle = document.getElementById('resultTitle');
+const audioPlayer = document.getElementById('audioPlayer');
+const videoPlayer = document.getElementById('videoPlayer');
+const downloadBtn = document.getElementById('downloadBtn');
+const downloadLabel = document.getElementById('downloadLabel');
+const toastContainer = document.getElementById('toastContainer');
+
+function showToast(msg, type, dur) {
+  if(!toastContainer)return; type=type||'error';dur=dur||6000;
+  const icons={error:'❌',success:'✅',info:'ℹ️',warning:'⚠️'};
+  const t=document.createElement('div');t.className='toast toast-'+type;
+  t.innerHTML='<span class="toast-icon">'+(icons[type]||'ℹ️')+'</span><span class="toast-content">'+msg+'</span><button class="toast-close">✕</button>';
+  t.querySelector('.toast-close').addEventListener('click',function(){t.style.animation='toastOut 0.3s ease-in forwards';setTimeout(function(){t.remove();},300);});
+  toastContainer.appendChild(t);
+  setTimeout(function(){if(t.parentNode){t.style.animation='toastOut 0.3s ease-in forwards';setTimeout(function(){t.remove();},300);}},dur);
+}
+
+document.addEventListener('click',function(e){const btn=e.target.closest('.btn');if(!btn)return;const r=document.createElement('span');r.className='ripple';const rect=btn.getBoundingClientRect();const s=Math.max(rect.width,rect.height);r.style.width=r.style.height=s+'px';r.style.left=(e.clientX-rect.left-s/2)+'px';r.style.top=(e.clientY-rect.top-s/2)+'px';btn.appendChild(r);r.addEventListener('animationend',function(){r.remove();});});
+
+const LANGUAGES={auto:{name:'Auto-detect',flag:'🌐'},en:{name:'English',flag:'🇬🇧'},es:{name:'Spanish',flag:'🇪🇸'},fr:{name:'French',flag:'🇫🇷'},de:{name:'German',flag:'🇩🇪'},it:{name:'Italian',flag:'🇮🇹'},pt:{name:'Portuguese',flag:'🇵🇹'},ru:{name:'Russian',flag:'🇷🇺'},ja:{name:'Japanese',flag:'🇯🇵'},ko:{name:'Korean',flag:'🇰🇷'},zh:{name:'Chinese',flag:'🇨🇳'},ar:{name:'Arabic',flag:'🇸🇦'},hi:{name:'Hindi',flag:'🇮🇳'},bn:{name:'Bengali',flag:'🇧🇩'},tr:{name:'Turkish',flag:'🇹🇷'},nl:{name:'Dutch',flag:'🇳🇱'},pl:{name:'Polish',flag:'🇵🇱'},sv:{name:'Swedish',flag:'🇸🇪'},th:{name:'Thai',flag:'🇹🇭'},vi:{name:'Vietnamese',flag:'🇻🇳'},id:{name:'Indonesian',flag:'🇮🇩'},ms:{name:'Malay',flag:'🇲🇾'},ro:{name:'Romanian',flag:'🇷🇴'},cs:{name:'Czech',flag:'🇨🇿'},hu:{name:'Hungarian',flag:'🇭🇺'},uk:{name:'Ukrainian',flag:'🇺🇦'},el:{name:'Greek',flag:'🇬🇷'},he:{name:'Hebrew',flag:'🇮🇱'},da:{name:'Danish',flag:'🇩🇰'},fi:{name:'Finnish',flag:'🇫🇮'}};
+function populateSelect(sel,opts,selKey){sel.innerHTML='';for(const[v,i]of Object.entries(opts)){const o=document.createElement('option');o.value=v;o.textContent=i.flag+' '+i.name;if(v===selKey)o.selected=true;sel.appendChild(o);}}
+const tgt={...LANGUAGES};delete tgt.auto;
+populateSelect(emotionCurveLang,tgt,'en');
+
+const VOICES=[{key:'default',name:'✨ Default (Auto)',group:'natural'},{key:'female-warm',name:'👩 Woman (Warm)',group:'natural'},{key:'male-neutral',name:'👨 Man (Neutral)',group:'natural'},{key:'female-soft',name:'👩 Woman (Soft)',group:'natural'},{key:'male-deep',name:'👨 Man (Deep)',group:'natural'},{key:'young-girl',name:'👧 Young Girl',group:'natural'},{key:'young-boy',name:'👦 Young Boy',group:'natural'},{key:'female-british',name:'👩 British Woman',group:'natural'},{key:'male-british',name:'👨 British Man',group:'natural'},{key:'female-australian',name:'👩 Australian Woman',group:'natural'},{key:'male-australian',name:'👨 Australian Man',group:'natural'},{key:'female-indian',name:'👩 Indian Woman',group:'natural'},{key:'male-indian',name:'👨 Indian Man',group:'natural'},{key:'female-elderly',name:'👵 Elderly Woman',group:'natural'},{key:'male-elderly',name:'👴 Elderly Man',group:'natural'},{key:'robot',name:'🤖 Robot',group:'effect'},{key:'chipmunk',name:'🐿️ Chipmunk',group:'effect'},{key:'helium',name:'🎈 High Pitch',group:'effect'},{key:'giant',name:'👹 Giant Voice',group:'effect'},{key:'whisper',name:'🤫 Whisper',group:'effect'},{key:'echo',name:'🔄 Echo',group:'effect'},{key:'alien',name:'👽 Alien',group:'effect'},{key:'megaphone',name:'🎺 Megaphone',group:'effect'},{key:'underwater',name:'🌊 Underwater',group:'effect'},{key:'nightmare',name:'👻 Ghostly',group:'effect'},{key:'radio',name:'📻 Old Radio',group:'effect'},{key:'reverb',name:'🏛️ Cathedral',group:'effect'},{key:'telephone',name:'📞 Telephone',group:'effect'}];
+let clonedVoices=[];
+function populateVoiceSelect(sel,incl){sel.innerHTML='';const ng=document.createElement('optgroup');ng.label='🎙️ Natural Voices';for(const v of VOICES){if(v.group!=='natural')continue;const o=document.createElement('option');o.value=v.key;o.textContent=v.name;if(v.key==='default')o.selected=true;ng.appendChild(o);}sel.appendChild(ng);const eg=document.createElement('optgroup');eg.label='⚡ Effect Voices';for(const v of VOICES){if(v.group!=='effect')continue;const o=document.createElement('option');o.value=v.key;o.textContent=v.name;eg.appendChild(o);}sel.appendChild(eg);if(incl&&clonedVoices.length>0){const cg=document.createElement('optgroup');cg.label='🧬 Cloned Voices';for(const v of clonedVoices){const o=document.createElement('option');o.value='clone_'+v.id;o.textContent='🧬 '+v.name;cg.appendChild(o);}sel.appendChild(cg);}}
+async function fetchClonedVoices(){try{const r=await apiFetch(API_BASE+'/api/vc/voices');if(!r.ok)return;const d=await r.json();clonedVoices=d.voices||[];const cv=voiceSelectEmotionCurve.value;populateVoiceSelect(voiceSelectEmotionCurve,true);if([...voiceSelectEmotionCurve.options].some(o=>o.value===cv))voiceSelectEmotionCurve.value=cv;}catch(_){}}
+
+emotionCurveTextarea.addEventListener('input',function(){const len=emotionCurveTextarea.value.length;emotionCurveCharCount.textContent=len+' / 5000';emotionCurveCharCount.classList.toggle('near-limit',len>4000);emotionCurveCharCount.classList.toggle('at-limit',len>=5000);validateEmotionCurveForm();buildEmotionSegments();});
+function validateEmotionCurveForm(){emotionCurveBtn.disabled=!(emotionCurveTextarea.value.trim().length>0);}
+
+function buildEmotionSegments(){
+  const text=emotionCurveTextarea.value.trim();
+  if(!text){emotionSegmentsContainer.innerHTML='<p class="emotion-segments-hint">Enter text above, then emotions will appear per segment below.</p>';return;}
+  const sentences=text.match(/[^.!?\n]+[.!?]*\s*/g)||[text];
+  const segmentSize=Math.max(1,Math.ceil(sentences.length/4));
+  const segments=[];
+  for(let i=0;i<sentences.length;i+=segmentSize){const chunk=sentences.slice(i,i+segmentSize).join(' ').trim();if(chunk)segments.push(chunk);}
+  while(segments.length>8){const last=segments.pop();segments[segments.length-1]+=' '+last;}
+  let html='<p class="clone-section-title" style="margin-bottom:12px;">🎭 Emotion Timeline per Segment</p>';
+  for(let i=0;i<segments.length;i++){
+    const label=segments[i].substring(0,40)+(segments[i].length>40?'…':'');
+    html+='<div class="emotion-segment-row"><span class="emotion-segment-label" title="'+segments[i].replace(/"/g,'&quot;')+'">Segment '+(i+1)+': "'+label+'"</span><div class="emotion-segment-select"><select class="emotion-seg-select" data-seg="'+i+'"><option value="neutral">😐 Neutral</option><option value="excited">🎉 Excited</option><option value="professional">💼 Professional</option><option value="empathetic">💛 Empathetic</option><option value="whispering">🤫 Whispering</option><option value="sad">😢 Sad</option><option value="angry">😠 Angry</option></select></div></div>';
+  }
+  emotionSegmentsContainer.innerHTML=html;
+}
+
+emotionCurveBtn.addEventListener('click',startEmotionCurve);
+async function startEmotionCurve(){
+  const text=emotionCurveTextarea.value.trim();if(!text)return;
+  const segSelects=document.querySelectorAll('.emotion-seg-select');
+  const segmentEmotions={};
+  segSelects.forEach(function(sel){segmentEmotions[parseInt(sel.dataset.seg)]=sel.value;});
+  resetUI();
+  try{
+    const resp=await apiFetch(API_BASE+'/api/emotion-curve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,voice:voiceSelectEmotionCurve.value,target_lang:emotionCurveLang.value,segments:Object.values(segmentEmotions)})});
+    if(!resp.ok){const e=await resp.json().catch(()=>({}));throw new Error(e.detail||'Emotion curve failed ('+resp.status+')');}
+    const data=await resp.json();currentTaskId=data.task_id;isVideoFile=false;pollStatus(currentTaskId);
+  }catch(err){showToast(err.message,'error');emotionCurveBtn.disabled=false;}
+}
+
+async function pollStatus(taskId){try{const r=await fetch(API_BASE+'/api/status/'+encodeURIComponent(taskId));if(!r.ok)throw new Error('Status check failed ('+r.status+')');const d=await r.json();if(typeof d.progress==='number')progressBar.style.width=Math.min(d.progress*100,100)+'%';progressText.textContent=d.stage||d.status||'Processing…';if(d.status==='completed'){showResult(taskId);return;}if(d.status==='failed'){showToast(d.error||d.detail||'Task failed.','error');emotionCurveBtn.disabled=false;return;}setTimeout(function(){pollStatus(taskId);},1500);}catch(err){showToast(err.message,'error');emotionCurveBtn.disabled=false;}}
+function resetUI(){emotionCurveErrorMsg.style.display='none';resultSection.style.display='none';progressSection.style.display='block';progressBar.style.width='0%';progressText.textContent='Starting…';progressTitle.textContent='Generating Emotion Speech…';emotionCurveBtn.disabled=true;}
+function showResult(taskId){progressSection.style.display='none';resultSection.style.display='block';resultSection.scrollIntoView({behavior:'smooth',block:'center'});const url=API_BASE+'/api/download/'+encodeURIComponent(taskId);audioPlayer.hidden=true;videoPlayer.hidden=true;audioPlayer.src=url;audioPlayer.load();audioPlayer.play().catch(function(){});audioPlayer.hidden=false;resultTitle.textContent='Emotion Speech Generated 🎧';downloadLabel.textContent='Download Audio';downloadBtn.onclick=function(){const a=document.createElement('a');a.href=url;a.download='audiolingua_'+taskId+'.mp3';document.body.appendChild(a);a.click();document.body.removeChild(a);};emotionCurveBtn.disabled=false;showToast('Processing complete!','success');}
+
+populateVoiceSelect(voiceSelectEmotionCurve,false);
+fetchClonedVoices();
+</script>
+</body>
+</html>

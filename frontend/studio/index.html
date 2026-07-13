@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AudioLingua — Cinematic audio translation, text-to-speech, voice cloning & AI studio in 30+ languages.">
+  <meta name="theme-color" content="#0A0A1A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>AudioLingua Studio — AI Audio Translation, TTS & Voice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ─── Ambient Background Grid ─── -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ─── Animated Particles ─── -->
+  <div class="particles" aria-hidden="true">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+
+  <!-- ─── Toast Container ─── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+    <div class="header-content">
+      <a href="/" class="logo" style="text-decoration:none;">
+        <div class="logo-icon-wrapper">
+          <div class="logo-glow"></div>
+          <svg class="logo-icon" width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="38" height="38" rx="13" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/>
+            <path d="M14 27C16 29 20 30 25 27" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M13 17C15 21 19 23 25 23" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 14C19 18 23 20 27 20" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M25 12V32" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M16 12H34" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="40" y2="40">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#0891B2"/>
+              </linearGradient>
+              <linearGradient id="logoStroke" x1="2" y1="2" x2="40" y2="40">
+                <stop stop-color="#A78BFA"/>
+                <stop offset="0.5" stop-color="#22D3EE"/>
+                <stop offset="1" stop-color="#FBBF24"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>AudioLingua</h1>
+          <span class="tagline">AI-Powered Audio Studio</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div class="header-badge">
+          <span class="dot"></span>
+          <span>v2.0 Online</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── MAIN ─── -->
+  <main class="main">
+
+    <!-- ─── TABS ─── -->
+    <div class="tabs" id="modeTabs">
+      <button class="tab active" data-mode="translate">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4 10-10 10S2 17.5 2 12 6.5 2 12 2z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+        <span class="tab-label">Translate</span>
+      </button>
+      <button class="tab" data-mode="tts">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h3v4H3z"/><path d="M8 7h3v10H8z"/><path d="M13 4h3v16h-3z"/><path d="M18 9h3v6h-3z"/></svg></span>
+        <span class="tab-label">TTS</span>
+      </button>
+      <button class="tab" data-mode="clone">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M3 21v-2a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2"/></svg></span>
+        <span class="tab-label">Voice Clone</span>
+      </button>
+      <button class="tab" data-mode="emotion-curve">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="tab-label">Emotion</span>
+      </button>
+      <button class="tab" data-mode="podcast">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82"/><path d="M16 7.5V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3.5"/></svg></span>
+        <span class="tab-label">Podcast</span>
+      </button>
+      <button class="tab" data-mode="dialogue">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="tab-label">Dialogue</span>
+      </button>
+      <button class="tab" data-mode="dubbing">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5"/><path d="M7 12h10"/><path d="M10 9l-3 3 3 3"/></svg></span>
+        <span class="tab-label">Dubbing</span>
+      </button>
+      <button class="tab" data-mode="emotion-stt">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span>
+        <span class="tab-label">STT</span>
+      </button>
+      <button class="tab" data-mode="face-swap">
+        <span class="tab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/></svg></span>
+        <span class="tab-label">Face Swap</span>
+      </button>
+    </div>
+
+    <!-- ─── TRANSLATE MODE ─── -->
+    <section class="card mode-panel active" id="translateMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4 10-10 10S2 17.5 2 12 6.5 2 12 2z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Translate Audio</h2>
+          <p class="panel-subtitle">Upload audio or video and translate it into 28+ languages with AI voice cloning</p>
+        </div>
+      </div>
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept="audio/*,video/mp4,video/x-matroska,video/avi,video/quicktime,video/webm,video/mpeg,video/3gpp" hidden>
+        <div class="upload-icon">🎵</div>
+        <p class="upload-text">
+          <strong>Click to browse</strong> or drag and drop<br>
+          <span class="upload-hint">Supports MP3, WAV, M4A, OGG, FLAC &amp; video (MP4, MKV, AVI, MOV) — up to 50 MB</span>
+        </p>
+      </div>
+      <div class="file-info" id="fileInfo">📄 filename.mp3 (2.4 MB)</div>
+      <div class="language-row">
+        <div class="select-group">
+          <label for="sourceLang">Source Language</label>
+          <div class="select-wrapper">
+            <select id="sourceLang"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="swap-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+        </div>
+        <div class="select-group">
+          <label for="targetLangTranslate">Target Language</label>
+          <div class="select-wrapper">
+            <select id="targetLangTranslate"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="voice-row">
+        <div class="select-group voice-group">
+          <label for="voiceSelectTranslate">Voice Style</label>
+          <div class="select-wrapper">
+            <select id="voiceSelectTranslate"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group emotion-group">
+          <label for="emotionSelectTranslate">Voice Emotion</label>
+          <div class="select-wrapper">
+            <select id="emotionSelectTranslate"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="translateBtn" disabled>
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 10 10c0 5.5-4 10-10 10S2 17.5 2 12 6.5 2 12 2z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></span>
+        Translate Audio
+      </button>
+      <div class="error-msg" id="errorMsg"></div>
+    </section>
+
+    <!-- ─── TTS MODE ─── -->
+    <section class="card mode-panel" id="ttsMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h3v4H3z"/><path d="M8 7h3v10H8z"/><path d="M13 4h3v16h-3z"/><path d="M18 9h3v6h-3z"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Text to Speech</h2>
+          <p class="panel-subtitle">Paste text and hear it spoken naturally — optionally use a cloned voice</p>
+        </div>
+      </div>
+      <div class="textarea-wrapper">
+        <textarea id="ttsTextarea" placeholder="Paste your text here…&#10;&#10;Example: Hello! Welcome to AudioLingua. This text will be converted into natural speech." maxlength="5000"></textarea>
+        <div class="textarea-footer"><span class="char-count" id="charCount">0 / 5000</span></div>
+      </div>
+      <div class="language-row">
+        <div class="select-group">
+          <label for="targetLangTTS">Output Language</label>
+          <div class="select-wrapper">
+            <select id="targetLangTTS"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group voice-group">
+          <label for="voiceSelectTTS">Voice Style</label>
+          <div class="select-wrapper">
+            <select id="voiceSelectTTS"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group emotion-group">
+          <label for="emotionSelectTTS">Voice Emotion</label>
+          <div class="select-wrapper">
+            <select id="emotionSelectTTS"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="ttsBtn" disabled>
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
+        Generate Speech
+      </button>
+      <div class="error-msg" id="ttsErrorMsg"></div>
+    </section>
+
+    <!-- ─── VOICE CLONE MODE ─── -->
+    <section class="card mode-panel" id="cloneMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M3 21v-2a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Voice Cloning</h2>
+          <p class="panel-subtitle">Upload a voice sample (5-15 seconds) to clone a voice, then use it in Text-to-Speech</p>
+        </div>
+      </div>
+
+      <div class="clone-upload-section">
+        <h3 class="clone-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Register a New Voice
+        </h3>
+        <div class="clone-upload-zone" id="cloneUploadZone">
+          <input type="file" id="cloneFileInput" accept="audio/*" hidden>
+          <div class="upload-icon">🎤</div>
+          <p class="upload-text">
+            <strong>Upload a voice sample</strong><br>
+            <span class="upload-hint">5-15 seconds of clear speech — MP3, WAV, M4A</span>
+          </p>
+        </div>
+        <div class="file-info" id="cloneFileInfo">📄 voice_sample.wav (2.4 MB)</div>
+        <div class="clone-name-row">
+          <div class="clone-name-group">
+            <label for="cloneName">Voice Name</label>
+            <input type="text" id="cloneName" placeholder="e.g. My Voice, John, Sarah" class="clone-input">
+          </div>
+          <div class="select-group">
+            <label for="cloneLang">Language</label>
+            <div class="select-wrapper">
+              <select id="cloneLang"></select>
+              <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="cloneRegisterBtn" disabled>
+          <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+          Register Voice
+        </button>
+        <div class="error-msg" id="cloneErrorMsg"></div>
+      </div>
+
+      <div class="clone-progress" id="cloneProgress" hidden>
+        <div class="spinner"></div>
+        <p id="cloneProgressText">Registering voice…</p>
+      </div>
+
+      <div class="clone-success" id="cloneSuccess" hidden>
+        <span class="clone-success-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <div>
+          <p class="clone-success-title" id="cloneSuccessTitle">Voice Registered!</p>
+          <p class="clone-success-sub" id="cloneSuccessSub">You can now use it in Text-to-Speech mode.</p>
+        </div>
+      </div>
+
+      <div class="clone-voices-section" id="cloneVoicesSection" hidden>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+          <span>Your saved voices (private to you)</span>
+          <button id="clearSessionVoicesBtn" style="background:var(--error,#ff4444);color:white;border:none;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px">🗑️ Clear All My Voices</button>
+        </div>
+        <div class="clone-voice-list" id="cloneVoiceList"></div>
+      </div>
+    </section>
+
+    <!-- ─── EMOTION CURVE MODE ─── -->
+    <section class="card mode-panel" id="emotionCurveMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Emotion Curve</h2>
+          <p class="panel-subtitle">Assign emotions to segments of your text for expressive speech</p>
+        </div>
+      </div>
+      <div class="textarea-wrapper">
+        <textarea id="emotionCurveTextarea" placeholder="Paste your text here… The text will be split into segments, each with its own emotion." maxlength="5000"></textarea>
+        <div class="textarea-footer"><span class="char-count" id="emotionCurveCharCount">0 / 5000</span></div>
+      </div>
+      <div class="voice-row">
+        <div class="select-group voice-group">
+          <label for="voiceSelectEmotionCurve">Voice Style</label>
+          <div class="select-wrapper">
+            <select id="voiceSelectEmotionCurve"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group">
+          <label for="emotionCurveLang">Language</label>
+          <div class="select-wrapper">
+            <select id="emotionCurveLang"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div id="emotionSegmentsContainer" class="emotion-segments-container">
+        <p class="emotion-segments-hint">Enter text above, then emotions will appear per segment below.</p>
+      </div>
+      <button class="btn btn-primary" id="emotionCurveBtn" disabled>
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        Generate with Emotion Curve
+      </button>
+      <div class="error-msg" id="emotionCurveErrorMsg"></div>
+    </section>
+
+    <!-- ─── PODCAST STUDIO MODE ─── -->
+    <section class="card mode-panel" id="podcastMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82"/><path d="M16 7.5V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3.5"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Podcast Studio</h2>
+          <p class="panel-subtitle">Create multi-speaker podcast dialogues with different voices — AI-powered script by GLM 5.2</p>
+        </div>
+      </div>
+      <div class="podcast-topic-row">
+        <div class="select-group">
+          <label for="podcastTopic">Podcast Topic</label>
+          <input type="text" id="podcastTopic" placeholder="e.g. The Future of AI, Climate Change, Space Exploration" class="clone-input">
+        </div>
+      </div>
+      <div class="language-row">
+        <div class="select-group">
+          <label for="podcastHostVoice">Host Voice</label>
+          <div class="select-wrapper">
+            <select id="podcastHostVoice"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group">
+          <label for="podcastGuestVoice">Guest Voice</label>
+          <div class="select-wrapper">
+            <select id="podcastGuestVoice"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="language-row">
+        <div class="select-group">
+          <label for="podcastLang">Podcast Language</label>
+          <div class="select-wrapper">
+            <select id="podcastLang"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group">
+          <label for="podcastFormat">Format</label>
+          <div class="select-wrapper">
+            <select id="podcastFormat">
+              <option value="interview">🎤 Interview</option>
+              <option value="debate">⚡ Debate</option>
+              <option value="chat">💬 Casual Chat</option>
+            </select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group">
+          <label for="podcastTurns">Number of Turns</label>
+          <div class="podcast-slider-wrapper">
+            <input type="range" id="podcastTurns" min="3" max="10" value="5" class="podcast-slider">
+            <span class="podcast-slider-value" id="podcastTurnsValue">5</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="podcastBtn" disabled>
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H5.78a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82"/><path d="M16 7.5V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3.5"/></svg></span>
+        Generate Podcast
+      </button>
+      <div class="error-msg" id="podcastErrorMsg"></div>
+    </section>
+
+    <!-- ─── VOICE DIALOGUE MODE ─── -->
+    <section class="card mode-panel" id="dialogueMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Voice Dialogue</h2>
+          <p class="panel-subtitle">Have a real-time voice conversation with the AI — powered by GLM 5.2</p>
+        </div>
+      </div>
+      <div class="language-row">
+        <div class="select-group">
+          <label for="dialogueLang">AI Language</label>
+          <div class="select-wrapper">
+            <select id="dialogueLang"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group">
+          <label for="voiceSelectDialogue">AI Voice</label>
+          <div class="select-wrapper">
+            <select id="voiceSelectDialogue"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="select-group">
+          <label for="dialoguePersonality">AI Personality</label>
+          <div class="select-wrapper">
+            <select id="dialoguePersonality">
+              <option value="chat">💬 Casual &amp; Friendly</option>
+              <option value="funny">😂 Humorous &amp; Witty</option>
+              <option value="professional">💼 Professional &amp; Formal</option>
+              <option value="sarcastic">😏 Sarcastic &amp; Snarky</option>
+              <option value="empathetic">💛 Empathetic &amp; Supportive</option>
+              <option value="debate">⚡ Argumentative &amp; Debate</option>
+              <option value="teacher">📚 Teacher / Explainer</option>
+            </select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="dialogue-chat-container" id="dialogueChat">
+        <div class="dialogue-messages" id="dialogueMessages">
+          <div class="dialogue-message dialogue-ai">
+            <div class="dialogue-avatar">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M3 21v-2a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v2"/></svg>
+            </div>
+            <div class="dialogue-bubble">Hello! I'm ready to chat. Type a message below and I'll respond with voice.</div>
+          </div>
+        </div>
+      </div>
+      <div class="dialogue-input-row">
+        <input type="text" id="dialogueInput" placeholder="Type your message…" class="clone-input" maxlength="1000">
+        <button class="btn btn-primary dialogue-send-btn" id="dialogueSendBtn" disabled>
+          <span class="btn-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+          Send
+        </button>
+      </div>
+      <div class="error-msg" id="dialogueErrorMsg"></div>
+    </section>
+
+    <!-- ─── VIDEO DUBBING MODE ─── -->
+    <section class="card mode-panel" id="dubbingMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5"/><path d="M7 12h10"/><path d="M10 9l-3 3 3 3"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Video Dubbing</h2>
+          <p class="panel-subtitle">Upload a video and dub it into another language</p>
+        </div>
+      </div>
+      <div class="upload-zone" id="dubbingUploadZone">
+        <input type="file" id="dubbingFileInput" accept="video/mp4,video/x-matroska,video/avi,video/quicktime,video/webm,video/mpeg,video/3gpp" hidden>
+        <div class="upload-icon">🎬</div>
+        <p class="upload-text">
+          <strong>Click to browse</strong> or drag and drop<br>
+          <span class="upload-hint">Supports MP4, MKV, AVI, MOV, WebM — up to 200 MB</span>
+        </p>
+      </div>
+      <div class="file-info" id="dubbingFileInfo">🎬 video.mp4 (24.5 MB)</div>
+      <div class="language-row">
+        <div class="select-group">
+          <label for="dubbingSourceLang">Source Language</label>
+          <div class="select-wrapper">
+            <select id="dubbingSourceLang"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="swap-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="select-group">
+          <label for="dubbingTargetLang">Target Language</label>
+          <div class="select-wrapper">
+            <select id="dubbingTargetLang"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="voice-row">
+        <div class="select-group voice-group">
+          <label for="voiceSelectDubbing">Dubbing Voice</label>
+          <div class="select-wrapper">
+            <select id="voiceSelectDubbing"></select>
+            <svg class="select-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="dubbingBtn" disabled>
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.5"/><path d="M7 12h10"/><path d="M10 9l-3 3 3 3"/></svg></span>
+        Dub Video
+      </button>
+      <div class="error-msg" id="dubbingErrorMsg"></div>
+    </section>
+
+    <!-- ─── EMOTION STT MODE ─── -->
+    <section class="card mode-panel" id="emotionSttMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Emotion STT</h2>
+          <p class="panel-subtitle">Transcribe audio with emotion detection — words are color-coded by sentiment</p>
+        </div>
+      </div>
+      <div class="upload-zone" id="emotionSttUploadZone">
+        <input type="file" id="emotionSttFileInput" accept="audio/*" hidden>
+        <div class="upload-icon">🎤</div>
+        <p class="upload-text">
+          <strong>Click to browse</strong> or drag and drop<br>
+          <span class="upload-hint">Supports MP3, WAV, M4A, OGG, FLAC — up to 50 MB</span>
+        </p>
+      </div>
+      <div class="file-info" id="emotionSttFileInfo">📄 recording.mp3 (2.4 MB)</div>
+      <button class="btn btn-primary" id="emotionSttBtn" disabled>
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span>
+        Transcribe with Emotion Detection
+      </button>
+      <div class="emotion-stt-result" id="emotionSttResult" hidden>
+        <h3 class="clone-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Transcription
+        </h3>
+        <div class="emotion-stt-text" id="emotionSttText"></div>
+        <h3 class="clone-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Emotion Breakdown
+        </h3>
+        <div class="emotion-breakdown" id="emotionBreakdown"></div>
+      </div>
+      <div class="error-msg" id="emotionSttErrorMsg"></div>
+    </section>
+
+    <!-- ─── AUDIO FACE SWAP MODE ─── -->
+    <section class="card mode-panel" id="faceSwapMode">
+      <div class="panel-header">
+        <div class="panel-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/></svg>
+        </div>
+        <div>
+          <h2 class="section-title">Audio Face Swap</h2>
+          <p class="panel-subtitle">Swap the voice in one audio with the voice characteristics of another</p>
+        </div>
+      </div>
+      <div class="clone-upload-section">
+        <h3 class="clone-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          Reference Audio (Target Voice)
+        </h3>
+        <div class="clone-upload-zone" id="faceSwapRefZone">
+          <input type="file" id="faceSwapRefInput" accept="audio/*" hidden>
+          <div class="upload-icon">🎤</div>
+          <p class="upload-text">
+            <strong>Upload reference voice</strong><br>
+            <span class="upload-hint">5-15 seconds of the voice you want to use — MP3, WAV, M4A</span>
+          </p>
+        </div>
+        <div class="file-info" id="faceSwapRefInfo">📄 reference.wav (1.2 MB)</div>
+      </div>
+      <div class="clone-upload-section">
+        <h3 class="clone-section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Content Audio (To Convert)
+        </h3>
+        <div class="clone-upload-zone" id="faceSwapContentZone">
+          <input type="file" id="faceSwapContentInput" accept="audio/*" hidden>
+          <div class="upload-icon">🎧</div>
+          <p class="upload-text">
+            <strong>Upload content audio</strong><br>
+            <span class="upload-hint">The audio whose voice will be swapped — MP3, WAV, M4A</span>
+          </p>
+        </div>
+        <div class="file-info" id="faceSwapContentInfo">🎧 content.mp3 (4.8 MB)</div>
+      </div>
+      <button class="btn btn-primary" id="faceSwapBtn" disabled>
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/></svg></span>
+        Process Voice Swap
+      </button>
+      <div class="error-msg" id="faceSwapErrorMsg"></div>
+    </section>
+
+    <!-- ─── Progress Section ─── -->
+    <section class="card progress-card" id="progressSection" hidden>
+      <h2 class="section-title progress-title" id="progressTitle">Processing…</h2>
+      <div class="visualizer" id="visualizer">
+        <div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div><div class="visualizer-bar"></div><div class="visualizer-bar"></div>
+      </div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <p class="progress-text" id="progressText">Starting…</p>
+    </section>
+
+    <!-- ─── Result Section ─── -->
+    <section class="card result-card" id="resultSection" hidden>
+      <div class="result-header">
+        <span class="result-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </span>
+        <h2 class="section-title" id="resultTitle">Complete</h2>
+      </div>
+      <div class="audio-wrapper">
+        <audio id="audioPlayer" controls hidden></audio>
+        <video id="videoPlayer" controls hidden></video>
+      </div>
+      <button class="btn btn-download" id="downloadBtn">
+        <span class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        <span id="downloadLabel">Download Audio</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="36" height="36" rx="12" fill="url(#logoGrad)" stroke="url(#logoStroke)" stroke-width="1.5"/>
+          <path d="M14 26C16 28 20 29 24 26" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M13 16C15 20 19 22 24 22" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M17 14C19 18 22 20 26 20" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M24 12V30" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M16 12H32" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <a href="/" style="color:var(--text-muted);text-decoration:none;">AudioLingua Engine</a>
+      </div>
+      <p class="footer-tech">
+        <span class="tech-badge">FFmpeg</span>
+        <span class="tech-badge">Whisper</span>
+        <span class="tech-badge">Edge-TTS</span>
+        <span class="tech-badge">XTTS-v2</span>
+        <span class="tech-badge">GLM 5.2</span>
+        <span class="tech-badge">FastAPI</span>
+        <span class="tech-badge">Python</span>
+      </p>
+      <p class="footer-copy">© 2026 AudioLingua — <a href="/" style="color:var(--text-dim);text-decoration:none;">Home</a> · Speech Translation, Synthesis &amp; Voice Cloning</p>
+    </div>
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
